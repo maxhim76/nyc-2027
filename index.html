@@ -2224,6 +2224,9 @@
             calculateTax();
             updateClocksAndCountdown();
             setInterval(updateClocksAndCountdown, 1000);
+            if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
         };
     </script>
 </body>
