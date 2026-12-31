@@ -730,10 +730,10 @@
                             <span>🗺️</span> Monuments, Musées, Food, Jazz & Bonnes Affaires
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                            Adresses exactes, horaires d'ouverture, métro depuis l'hôtel et itinéraire GPS direct.
+                            Une coche verte <strong>✅ Planifié</strong> s'affiche automatiquement pour tout lieu déjà ajouté à votre planning.
                         </p>
                     </div>
-                    <div class="text-sm font-bold text-amber-500" id="spots-counter">0 / 0 visités</div>
+                    <div class="text-xs sm:text-sm font-bold text-amber-500 shrink-0" id="spots-counter">0 / 0 visités</div>
                 </div>
 
                 <!-- Search bar -->
@@ -1105,7 +1105,8 @@
                 booking: 'Accès libre (TKTS / TodayTix)',
                 subway: 'À pied : 3 min depuis le Riu Plaza (W 46th St)',
                 desc: 'Néons géants, ambiance électrique et comédies musicales.',
-                tip: 'À voir de nuit sans s\'y attarder. Montez sur les escaliers rouges TKTS pour la meilleure photo panoramique !'
+                tip: 'À voir de nuit sans s\'y attarder. Montez sur les escaliers rouges TKTS pour la meilleure photo panoramique !',
+                keywords: ['times square', 'broadway']
             },
             {
                 id: 's2', district: 'Midtown', name: 'Empire State Building',
@@ -1114,7 +1115,8 @@
                 booking: 'Réservation conseillée',
                 subway: 'À pied 16 min ou Métro N/R/W depuis 49 St → 34 St–Herald Sq (8 min)',
                 desc: 'Le gratte-ciel Art déco le plus iconique de New York.',
-                tip: 'Allez-y tôt (9h) ou tard (après 21h) pour éviter la foule. Couvrez-vous bien au 86e étage !'
+                tip: 'Allez-y tôt (9h) ou tard (après 21h) pour éviter la foule. Couvrez-vous bien au 86e étage !',
+                keywords: ['empire state']
             },
             {
                 id: 's3', district: 'Midtown', name: 'Rockefeller Center (Top of the Rock)',
@@ -1123,7 +1125,8 @@
                 booking: 'Réservation conseillée',
                 subway: 'À pied : 10 min depuis l\'hôtel (via W 48th St)',
                 desc: 'Top of the Rock, patinoire mythique et vue sur l\'Empire State.',
-                tip: 'Meilleure vue SUR l\'Empire State Building et Central Park à la fois (magnifique au coucher du soleil).'
+                tip: 'Meilleure vue SUR l\'Empire State Building et Central Park à la fois (magnifique au coucher du soleil).',
+                keywords: ['rockefeller', 'top of the rock']
             },
             {
                 id: 's4', district: 'Midtown', name: 'SUMMIT One Vanderbilt',
@@ -1132,7 +1135,8 @@
                 booking: 'Réservation obligatoire',
                 subway: 'À pied 15 min ou Métro 7 / Navette S → Grand Central (6 min)',
                 desc: 'Observatoire immersif aux miroirs spectaculaires.',
-                tip: 'Prenez vos lunettes de soleil (les miroirs éblouissent !).'
+                tip: 'Prenez vos lunettes de soleil (les miroirs éblouissent !).',
+                keywords: ['summit']
             },
             {
                 id: 's5', district: 'Midtown', name: 'Grand Central Terminal & Bryant Park',
@@ -1141,7 +1145,8 @@
                 booking: 'Gratuit',
                 subway: 'À pied : 10–15 min depuis l\'hôtel ou Bus M42',
                 desc: 'Gare historique au plafond céleste et parc au cœur de Midtown.',
-                tip: 'Testez la Whispering Gallery (près de l\'Oyster Bar) et profitez des toilettes propres de Bryant Park.'
+                tip: 'Testez la Whispering Gallery (près de l\'Oyster Bar) et profitez des toilettes propres de Bryant Park.',
+                keywords: ['grand central', 'bryant park']
             },
             {
                 id: 's22', district: 'Midtown', name: 'MoMA (Museum of Modern Art)',
@@ -1150,7 +1155,8 @@
                 booking: 'Réservation conseillée (~30 $)',
                 subway: 'À pied : 12 min depuis le Riu Plaza !',
                 desc: 'Chef-d\'œuvres d\'art moderne : Van Gogh (La Nuit étoilée), Warhol, Monet, Picasso.',
-                tip: 'Tout près du Rockefeller Center et de la 5e Avenue — parfait à coupler le matin.'
+                tip: 'Tout près du Rockefeller Center et de la 5e Avenue — parfait à coupler le matin.',
+                keywords: ['moma']
             },
             {
                 id: 's23', district: 'Midtown', name: 'New York Public Library & St. Patrick\'s Cathedral',
@@ -1159,7 +1165,8 @@
                 booking: '100% Gratuit',
                 subway: 'À pied : 10–12 min depuis l\'hôtel',
                 desc: 'La somptueuse bibliothèque (Rose Main Reading Room) et la cathédrale néogothique sur la 5e Avenue.',
-                tip: 'La NYPL est juste collée à Bryant Park : passez voir la grande salle de lecture au 3e étage !'
+                tip: 'La NYPL est juste collée à Bryant Park : passez voir la grande salle de lecture au 3e étage !',
+                keywords: ['public library', 'nypl', 'st. patrick']
             },
             {
                 id: 's24', district: 'Midtown', name: 'Roosevelt Island Tramway (Téléphérique)',
@@ -1168,7 +1175,8 @@
                 booking: 'Prix d\'un trajet OMNY (3 $)',
                 subway: 'Métro N/R/W depuis 49 St → Lexington Av/59 St (12 min)',
                 desc: 'Téléphérique mythique au-dessus de l\'East River longeant le Queensboro Bridge.',
-                tip: 'Mettez-vous côté Sud de la cabine pour une vue de film sur la skyline de Midtown !'
+                tip: 'Mettez-vous côté Sud de la cabine pour une vue de film sur la skyline de Midtown !',
+                keywords: ['roosevelt island', 'telepherique']
             },
             // UPTOWN & HARLEM
             {
@@ -1178,7 +1186,8 @@
                 booking: 'Gratuit',
                 subway: 'À pied 15 min ou Métro A/C (Uptown) → 59 St–Columbus Circle (7 min)',
                 desc: 'Le poumon vert de Manhattan au milieu des gratte-ciel (prévoir une demi-journée).',
-                tip: 'Incontournables : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge, Strawberry Fields et le Reservoir.'
+                tip: 'Incontournables : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge, Strawberry Fields et le Reservoir.',
+                keywords: ['central park']
             },
             {
                 id: 's7', district: 'Uptown & Harlem', name: 'The Met (Metropolitan Museum)',
@@ -1187,7 +1196,8 @@
                 booking: 'Billet conseillé (~30 $)',
                 subway: 'Métro Q (Uptown) depuis Times Sq → 86 St (20 min)',
                 desc: 'L\'un des plus grands musées d\'art du monde (prévoir 3 à 4h minimum).',
-                tip: 'Ne manquez pas le Temple de Dendur (aile égyptienne) !'
+                tip: 'Ne manquez pas le Temple de Dendur (aile égyptienne) !',
+                keywords: ['the met', 'metropolitan museum']
             },
             {
                 id: 's8', district: 'Uptown & Harlem', name: 'Musée d\'Histoire Naturelle',
@@ -1196,7 +1206,8 @@
                 booking: 'Réservation conseillée (~30 $)',
                 subway: 'Métro C (Uptown) depuis 42 St → 81 St–Museum (15 min)',
                 desc: 'Incontournable de l\'Upper West Side (dinosaures, baleine bleue).',
-                tip: 'La station 81 St donne un accès direct sous le musée (pratique en hiver).'
+                tip: 'La station 81 St donne un accès direct sous le musée (pratique en hiver).',
+                keywords: ['histoire naturelle', 'natural history']
             },
             {
                 id: 's9', district: 'Uptown & Harlem', name: 'Messe Gospel à Harlem',
@@ -1205,7 +1216,8 @@
                 booking: 'Gratuit (offrande 5–10 $ appréciée)',
                 subway: 'Métro A/C (Uptown) depuis 42 St → 125 St ou 135 St (22 min)',
                 desc: 'Expérience authentique et vibrante le dimanche matin.',
-                tip: 'Tenue correcte exigée et arrivez 30 min avant. Enchaînez avec un brunch chez Sylvia\'s ou Amy Ruth\'s !'
+                tip: 'Tenue correcte exigée et arrivez 30 min avant. Enchaînez avec un brunch chez Sylvia\'s ou Amy Ruth\'s !',
+                keywords: ['gospel']
             },
             {
                 id: 's25', district: 'Uptown & Harlem', name: 'Guggenheim Museum',
@@ -1214,7 +1226,8 @@
                 booking: 'Billet ~30 $ (Pay-what-you-wish certains créneaux)',
                 subway: 'Métro Q → 86 St puis 10 min à pied (juste au nord du Met)',
                 desc: 'Célèbre musée d\'art moderne à l\'architecture en spirale de Frank Lloyd Wright.',
-                tip: 'Montez en ascenseur tout en haut et redescendez tranquillement la rampe en spirale.'
+                tip: 'Montez en ascenseur tout en haut et redescendez tranquillement la rampe en spirale.',
+                keywords: ['guggenheim']
             },
             {
                 id: 's26', district: 'Uptown & Harlem', name: 'The Met Cloisters (Art Médiéval)',
@@ -1223,7 +1236,8 @@
                 booking: 'Inclus le même jour avec le billet du Met !',
                 subway: 'Métro A (Uptown) depuis 42 St → 190 St (30 min)',
                 desc: 'Cloîtres européens reconstitués au sommet d\'un parc ultra-calme au nord de Manhattan.',
-                tip: 'Hors des sentiers battus, vue magnifique sur le fleuve Hudson et le George Washington Bridge.'
+                tip: 'Hors des sentiers battus, vue magnifique sur le fleuve Hudson et le George Washington Bridge.',
+                keywords: ['cloisters']
             },
             {
                 id: 's27', district: 'Uptown & Harlem', name: 'Apollo Theater (Harlem)',
@@ -1232,7 +1246,8 @@
                 booking: 'Photo extérieure gratuite / Shows sur billet',
                 subway: 'Métro A (Express Uptown) depuis 42 St → 125 St (18 min)',
                 desc: 'Salle légendaire de la musique afro-américaine (Ella Fitzgerald, James Brown, Michael Jackson).',
-                tip: 'Passez devant son enseigne mythique sur la 125th St lors de votre matinée à Harlem.'
+                tip: 'Passez devant son enseigne mythique sur la 125th St lors de votre matinée à Harlem.',
+                keywords: ['apollo theater']
             },
             // DOWNTOWN
             {
@@ -1242,7 +1257,8 @@
                 booking: 'Ferry gratuit / Statue sur statuecitycruises.com',
                 subway: 'Métro 1 (Downtown) depuis 50 St → South Ferry (24 min)',
                 desc: 'Symbole américain + Musée de l\'Immigration d\'Ellis Island (ou vue gratuite via le Ferry Staten Island).',
-                tip: 'Pour la Statue, réservez le 1er créneau du matin sur le site officiel uniquement (évitez les revendeurs).'
+                tip: 'Pour la Statue, réservez le 1er créneau du matin sur le site officiel uniquement (évitez les revendeurs).',
+                keywords: ['statue de la liberte', 'staten island', 'ellis island']
             },
             {
                 id: 's11', district: 'Downtown', name: 'Wall Street & Financial District',
@@ -1251,7 +1267,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro 2/3 (Downtown) depuis Times Sq → Wall St (20 min)',
                 desc: 'Bourse de New York (NYSE), Federal Hall et Charging Bull.',
-                tip: 'Passez voir le taureau avant 9h30 pour éviter la file photo.'
+                tip: 'Passez voir le taureau avant 9h30 pour éviter la file photo.',
+                keywords: ['wall street', 'charging bull']
             },
             {
                 id: 's12', district: 'Downtown', name: 'Ground Zero (9/11 Memorial & Museum) & Oculus',
@@ -1260,7 +1277,8 @@
                 booking: 'Mémorial gratuit • Musée sur réservation',
                 subway: 'Métro E (Downtown) depuis 42 St → World Trade Center (16 min)',
                 desc: 'Lieu de mémoire poignant, bassins et gare futuriste Oculus.',
-                tip: 'Entrez dans l\'Oculus juste à côté : architecture blanche spectaculaire.'
+                tip: 'Entrez dans l\'Oculus juste à côté : architecture blanche spectaculaire.',
+                keywords: ['ground zero', '9/11', 'oculus']
             },
             {
                 id: 's28', district: 'Downtown', name: 'One World Observatory (102e étage)',
@@ -1269,7 +1287,8 @@
                 booking: 'Réservation conseillée (~44 $)',
                 subway: 'Métro E → World Trade Center (16 min)',
                 desc: 'Le plus haut observatoire de New York, 100% couvert et chauffé (top en février !).',
-                tip: 'L\'ascenseur SkyPod retrace 500 ans d\'histoire de NYC en 47 secondes chrono.'
+                tip: 'L\'ascenseur SkyPod retrace 500 ans d\'histoire de NYC en 47 secondes chrono.',
+                keywords: ['one world']
             },
             {
                 id: 's29', district: 'Downtown', name: 'Croisière Bateau / NYC Ferry & Vol Hélicoptère',
@@ -1278,7 +1297,8 @@
                 booking: 'NYC Ferry ~4,50 $ • Croisière/Hélico sur réservation',
                 subway: 'Métro 2/3 → Wall St (Pier 11 / Pier 6)',
                 desc: 'Admirez la skyline depuis l\'East River en NYC Ferry, en croisière coucher de soleil ou en hélicoptère.',
-                tip: 'Astuce budget : le NYC Ferry (ligne East River) offre une mini-croisière vers DUMBO et Williamsburg pour ~4,50 $ !'
+                tip: 'Astuce budget : le NYC Ferry (ligne East River) offre une mini-croisière vers DUMBO et Williamsburg pour ~4,50 $ !',
+                keywords: ['croisiere', 'nyc ferry', 'helicoptere']
             },
             {
                 id: 's13', district: 'Downtown', name: 'Chinatown, Little Italy & SoHo',
@@ -1287,7 +1307,8 @@
                 booking: 'Accès libre',
                 subway: 'Métro N/R/W (Downtown) depuis 49 St → Canal St ou Prince St (15 min)',
                 desc: 'Quartiers typiques, façades Cast Iron et bonnes tables.',
-                tip: 'Gardez un peu de cash pour les dumplings à Chinatown. Levez les yeux sur Greene St à SoHo !'
+                tip: 'Gardez un peu de cash pour les dumplings à Chinatown. Levez les yeux sur Greene St à SoHo !',
+                keywords: ['chinatown', 'little italy', 'soho']
             },
             // WEST SIDE
             {
@@ -1297,7 +1318,8 @@
                 booking: 'Réservation conseillée pour Edge',
                 subway: 'Métro 7 depuis Times Sq → 34 St–Hudson Yards (1 arrêt, 10 min)',
                 desc: 'Architecture futuriste et observatoire à ciel ouvert vertigineux.',
-                tip: 'Couplez Edge le matin puis descendez directement sur la High Line au pied du Vessel.'
+                tip: 'Couplez Edge le matin puis descendez directement sur la High Line au pied du Vessel.',
+                keywords: ['hudson yards', 'vessel', 'observatoire edge']
             },
             {
                 id: 's15', district: 'West Side', name: 'High Line',
@@ -1306,7 +1328,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro 7 → 34 St–Hudson Yards (marche vers le Sud)',
                 desc: 'Promenade urbaine suspendue sur une ancienne voie ferrée jusqu\'au Meatpacking District.',
-                tip: 'Faites-la du Nord (Hudson Yards) vers le Sud (Chelsea Market).'
+                tip: 'Faites-la du Nord (Hudson Yards) vers le Sud (Chelsea Market).',
+                keywords: ['high line']
             },
             {
                 id: 's16', district: 'West Side', name: 'Chelsea Market & Little Island',
@@ -1315,7 +1338,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro A/C/E (Downtown) depuis 42 St → 14 St (12 min)',
                 desc: 'Halle gastronomique branchée et parc flottant sur l\'Hudson.',
-                tip: 'Super spot déjeuner au chaud en hiver : Los Tacos No. 1 ou lobster roll !'
+                tip: 'Super spot déjeuner au chaud en hiver : Los Tacos No. 1 ou lobster roll !',
+                keywords: ['chelsea market', 'little island']
             },
             {
                 id: 's30', district: 'West Side', name: 'Greenwich Village, West Village & Immeuble "Friends"',
@@ -1324,7 +1348,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro A/C/E depuis 42 St → W 4th St (10 min)',
                 desc: 'Rues arborées ultra-charmantes, maisons brownstones, Washington Square et façade de la série Friends.',
-                tip: 'Passez par Grove St, Bedford St (immeuble Friends au 90) puis Bleecker St pour les cafés et pâtisseries.'
+                tip: 'Passez par Grove St, Bedford St (immeuble Friends au 90) puis Bleecker St pour les cafés et pâtisseries.',
+                keywords: ['greenwich village', 'west village', 'friends']
             },
             {
                 id: 's31', district: 'West Side', name: 'Soirée Jazz : Blue Note, Village Vanguard & Smalls',
@@ -1333,7 +1358,8 @@
                 booking: 'Réservation conseillée (25–45 $)',
                 subway: 'Métro A/C/E → W 4th St (10 min de l\'hôtel)',
                 desc: 'Les trois clubs de jazz les plus légendaires de New York au cœur de Greenwich Village.',
-                tip: 'Smalls offre l\'ambiance la plus intimiste et authentique en sous-sol ; Blue Note accueille les plus grandes stars.'
+                tip: 'Smalls offre l\'ambiance la plus intimiste et authentique en sous-sol ; Blue Note accueille les plus grandes stars.',
+                keywords: ['blue note', 'village vanguard', 'smalls', 'soiree jazz']
             },
             // BROOKLYN
             {
@@ -1343,7 +1369,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro A/C (Brooklyn) depuis 42 St → High St (22 min)',
                 desc: 'Traversée mythique (30–45 min) avec vue imprenable sur Manhattan.',
-                tip: 'Traversez DE BROOKLYN VERS MANHATTAN en fin d\'après-midi pour la skyline illuminée face à vous !'
+                tip: 'Traversez DE BROOKLYN VERS MANHATTAN en fin d\'après-midi pour la skyline illuminée face à vous !',
+                keywords: ['brooklyn bridge']
             },
             {
                 id: 's18', district: 'Brooklyn', name: 'DUMBO & Brooklyn Bridge Park',
@@ -1352,7 +1379,8 @@
                 booking: 'Gratuit',
                 subway: 'Métro F → York St ou Métro A/C → High St (22 min)',
                 desc: 'Spot photo célèbre du Manhattan Bridge et panoramas skyline.',
-                tip: 'Photo culte à Washington St & Water St, puis rooftop gratuit au 5e étage du Time Out Market !'
+                tip: 'Photo culte à Washington St & Water St, puis rooftop gratuit au 5e étage du Time Out Market !',
+                keywords: ['dumbo']
             },
             {
                 id: 's32', district: 'Brooklyn', name: 'Brooklyn Heights Promenade',
@@ -1361,7 +1389,8 @@
                 booking: 'Gratuit',
                 subway: 'À 8 min à pied de DUMBO ou Métro 2/3 → Clark St',
                 desc: 'Quartier résidentiel paisible aux maisons en brique rouge (brownstones) et promenade panoramique de 600 m.',
-                tip: 'Prolongez votre balade de DUMBO jusqu\'ici, et testez une glace maison à The Ice Cream Factory (14 Old Fulton St).'
+                tip: 'Prolongez votre balade de DUMBO jusqu\'ici, et testez une glace maison à The Ice Cream Factory (14 Old Fulton St).',
+                keywords: ['brooklyn heights']
             },
             {
                 id: 's33', district: 'Brooklyn', name: 'Williamsburg & Bushwick (Street Art)',
@@ -1370,7 +1399,8 @@
                 booking: 'Accès libre',
                 subway: 'Métro L depuis 14 St → Bedford Ave (Williamsburg) ou Jefferson St (Bushwick)',
                 desc: 'Le Brooklyn hipster : friperies, cafés branchés, vues sur Manhattan et fresques géantes de Bushwick.',
-                tip: 'Parfait pour découvrir un autre visage de New York (hors des gratte-ciel de Manhattan).'
+                tip: 'Parfait pour découvrir un autre visage de New York (hors des gratte-ciel de Manhattan).',
+                keywords: ['williamsburg', 'bushwick']
             },
             // SHOPPING
             {
@@ -1380,7 +1410,8 @@
                 booking: 'Accès libre',
                 subway: 'À pied 14 min ou Métro N/R/W → 34 St–Herald Sq (8 min)',
                 desc: 'Le plus célèbre grand magasin de New York (escalators en bois !).',
-                tip: 'Passez au Visitor Center (Mezzanine) avec votre passeport pour demander le pass -10%.'
+                tip: 'Passez au Visitor Center (Mezzanine) avec votre passeport pour demander le pass -10%.',
+                keywords: ['macy', 'herald square']
             },
             {
                 id: 's20', district: 'Shopping', name: 'NBA Store & Fifth Avenue',
@@ -1389,7 +1420,8 @@
                 booking: 'Accès libre',
                 subway: 'À pied : 11 min depuis l\'hôtel (W 45th St)',
                 desc: 'Maillots Knicks/NBA et boutiques mythiques de la 5e Avenue.',
-                tip: 'Tout vêtement/sneakers < 110 $ est exonéré de la taxe NY (8,875%) !'
+                tip: 'Tout vêtement/sneakers < 110 $ est exonéré de la taxe NY (8,875%) !',
+                keywords: ['nba store']
             },
             {
                 id: 's21', district: 'Shopping', name: 'Madison Square Garden (Knicks & Rangers)',
@@ -1398,7 +1430,8 @@
                 booking: 'Billets inclus / option',
                 subway: 'À pied 15 min ou Métro A/C/E → 34 St–Penn Station (1 arrêt)',
                 desc: 'La salle mythique : Rangers le 26/02 (19h) et Knicks le 27/02 (20h30).',
-                tip: 'Métro A/C/E (1 seul arrêt) : la sortie donne littéralement sous le MSG !'
+                tip: 'Métro A/C/E (1 seul arrêt) : la sortie donne littéralement sous le MSG !',
+                keywords: ['madison square garden', 'msg']
             },
             // BONNES AFFAIRES & OUTLETS
             {
@@ -1408,7 +1441,8 @@
                 booking: 'Déstockage -40% à -60%',
                 subway: 'Métro F/M → 14 St ou A/C/E → 14 St (10 min)',
                 desc: '3 géants du déstockage de grandes marques US dans le MÊME immeuble.',
-                tip: 'Idéal après Chelsea Market (8 min à pied). Valises pas chères chez Burlington !'
+                tip: 'Idéal après Chelsea Market (8 min à pied). Valises pas chères chez Burlington !',
+                keywords: ["triangle d'or", 't.j. maxx', 'marshalls', 'burlington']
             },
             {
                 id: 'b2', district: 'Bonnes Affaires', name: 'Century 21 NYC',
@@ -1417,7 +1451,8 @@
                 booking: 'Déstockage jusqu\'à -65%',
                 subway: 'Métro E → World Trade Center (16 min)',
                 desc: 'Le temple historique du déstockage de créateurs face à Ground Zero.',
-                tip: 'À coupler le jeudi 25 fév (midi) juste après le 9/11 Memorial !'
+                tip: 'À coupler le jeudi 25 fév (midi) juste après le 9/11 Memorial !',
+                keywords: ['century 21']
             },
             {
                 id: 'b3', district: 'Bonnes Affaires', name: 'Nordstrom Rack (Herald Square)',
@@ -1426,7 +1461,8 @@
                 booking: 'Déstockage haut de gamme',
                 subway: 'À pied 13 min ou Métro N/R/W → 34 St–Herald Sq',
                 desc: 'Imbattable sur chaussures, manteaux et marques US (Nike, North Face, Ralph Lauren).',
-                tip: 'À 2 min de Macy\'s et 5 min du Madison Square Garden.'
+                tip: 'À 2 min de Macy\'s et 5 min du Madison Square Garden.',
+                keywords: ['nordstrom rack']
             },
             {
                 id: 'b4', district: 'Bonnes Affaires', name: 'Empire Outlets (Staten Island)',
@@ -1435,7 +1471,8 @@
                 booking: 'Vrai centre Outlet',
                 subway: 'Métro 1 → South Ferry puis Ferry Gratuit Staten Island',
                 desc: 'Nike Factory Store, Levi\'s Outlet, Columbia, Gap à la sortie du ferry gratuit !',
-                tip: 'Profitez-en le jeudi 25 fév matin avant de reprendre le ferry retour.'
+                tip: 'Profitez-en le jeudi 25 fév matin avant de reprendre le ferry retour.',
+                keywords: ['empire outlets']
             },
             {
                 id: 'b5', district: 'Bonnes Affaires', name: '260 Sample Sale (Ventes Privées)',
@@ -1444,7 +1481,8 @@
                 booking: 'Ventes privées -60% à -80%',
                 subway: 'Métro N/R/W → 28 St (12 min)',
                 desc: 'Ventes privées éphémères de grandes marques et streetwear.',
-                tip: 'Vérifiez le calendrier sur 260samplesale.com juste avant le départ !'
+                tip: 'Vérifiez le calendrier sur 260samplesale.com juste avant le départ !',
+                keywords: ['260 sample sale']
             },
             {
                 id: 'b6', district: 'Bonnes Affaires', name: 'L Train Vintage (East Village)',
@@ -1453,7 +1491,8 @@
                 booking: 'Friperie culte',
                 subway: 'Métro L → 1st Ave (20 min)',
                 desc: 'Vestes Carhartt, Levi\'s vintage, sweats universitaires US et maillots NBA rétro.',
-                tip: 'Meilleur rapport qualité-prix friperie de Manhattan.'
+                tip: 'Meilleur rapport qualité-prix friperie de Manhattan.',
+                keywords: ['l train vintage']
             },
             {
                 id: 'b7', district: 'Bonnes Affaires', name: 'Woodbury Common Premium Outlets',
@@ -1462,7 +1501,8 @@
                 booking: 'Bus direct depuis Port Authority',
                 subway: 'Navettes Coach USA à Port Authority (3 min à pied de l\'hôtel !)',
                 desc: '250 boutiques outlets à 1h de Manhattan (Nike, Ralph Lauren, Timberland, Gucci...).',
-                tip: 'Option demi-journée le lundi 1er mars si le shopping est votre priorité.'
+                tip: 'Option demi-journée le lundi 1er mars si le shopping est votre priorité.',
+                keywords: ['woodbury']
             },
             // FOOD & ROOFTOPS
             {
@@ -1472,7 +1512,8 @@
                 booking: 'Sans réservation (~15 $)',
                 subway: 'À pied : 3 min du Riu Plaza !',
                 desc: 'Le burger iconique de New York (ShackBurger + frites crinkle + milkshake).',
-                tip: 'Juste au coin de votre hôtel, parfait le premier soir ou en retour de match.'
+                tip: 'Juste au coin de votre hôtel, parfait le premier soir ou en retour de match.',
+                keywords: ['shake shack']
             },
             {
                 id: 'f2', district: 'Food & Rooftops', name: '7th Street Burger',
@@ -1481,7 +1522,8 @@
                 booking: 'Sans réservation (~10 $)',
                 subway: 'Métro R/W → 8 St ou A/C/E → W 4th St',
                 desc: 'L\'un des meilleurs smash burgers de NYC, simple, croustillant et pas cher.',
-                tip: 'Commandez un Double Cheeseburger + Loaded Fries, service ultra-rapide.'
+                tip: 'Commandez un Double Cheeseburger + Loaded Fries, service ultra-rapide.',
+                keywords: ['7th street burger']
             },
             {
                 id: 'f3', district: 'Food & Rooftops', name: 'Joe\'s Pizza (Broadway / Greenwich)',
@@ -1490,7 +1532,8 @@
                 booking: 'Part à ~4–5 $',
                 subway: 'À pied : 6 min depuis l\'hôtel (Broadway)',
                 desc: 'La légendaire New York Slice fine et croustillante (celle de Spider-Man !).',
-                tip: 'Prenez une part Cheese ou Pepperoni et mangez-la pliée en deux comme un local.'
+                tip: 'Prenez une part Cheese ou Pepperoni et mangez-la pliée en deux comme un local.',
+                keywords: ["joe's pizza", 'joes pizza']
             },
             {
                 id: 'f12', district: 'Food & Rooftops', name: 'Prince Street Pizza & L\'Industrie Pizzeria',
@@ -1499,7 +1542,8 @@
                 booking: 'Sans réservation (~5–7 $ la part)',
                 subway: 'Métro R/W → Prince St ou 1 → Christopher St',
                 desc: 'Prince Street pour sa mythique part carrée pepperoni, L\'Industrie pour sa pizza burrata.',
-                tip: 'Deux des meilleures pizzerias actuelles de NYC : un peu de queue mais ça avance vite !'
+                tip: 'Deux des meilleures pizzerias actuelles de NYC : un peu de queue mais ça avance vite !',
+                keywords: ['prince street pizza', 'industrie pizzeria']
             },
             {
                 id: 'f11', district: 'Food & Rooftops', name: 'Bagels Cultes : Russ & Daughters / Ess-a-Bagel',
@@ -1508,7 +1552,8 @@
                 booking: 'Sans réservation (~12–18 $)',
                 subway: 'Métro F → 2nd Ave (Russ) ou E/M → Lexington Av/53 St',
                 desc: 'Les institutions absolues du vrai bagel new-yorkais au saumon fumé & cream cheese.',
-                tip: 'Chez Ess-a-Bagel, prenez un « Everything Bagel » toasté avec cream cheese ciboulette ou saumon.'
+                tip: 'Chez Ess-a-Bagel, prenez un « Everything Bagel » toasté avec cream cheese ciboulette ou saumon.',
+                keywords: ['russ & daughters', 'ess-a-bagel']
             },
             {
                 id: 'f4', district: 'Food & Rooftops', name: 'Katz\'s Delicatessen',
@@ -1517,7 +1562,8 @@
                 booking: 'Institution (~28 $)',
                 subway: 'Métro F → 2nd Ave (22 min)',
                 desc: 'Le mythique sandwich au pastrami chaud fumé (énorme, facile à partager à deux).',
-                tip: 'NE PERDEZ JAMAIS le ticket papier remis à l\'entrée ! Laissez 1–2 $ au découpeur pour goûter.'
+                tip: 'NE PERDEZ JAMAIS le ticket papier remis à l\'entrée ! Laissez 1–2 $ au découpeur pour goûter.',
+                keywords: ["katz's", 'katzs']
             },
             {
                 id: 'f5', district: 'Food & Rooftops', name: 'Los Tacos No. 1 (Times Sq / Chelsea)',
@@ -1526,7 +1572,8 @@
                 booking: 'Rapide (~12–15 $)',
                 subway: 'À pied : 5 min depuis le Riu Plaza !',
                 desc: 'Les meilleurs tacos de Manhattan, tortillas faites minute devant vous.',
-                tip: 'Prenez Adobada (porc mariné) ou Carne Asada « con todo ».'
+                tip: 'Prenez Adobada (porc mariné) ou Carne Asada « con todo ».',
+                keywords: ['los tacos']
             },
             {
                 id: 'f13', district: 'Food & Rooftops', name: 'The Halal Guys & Xi\'an Famous Foods',
@@ -1535,7 +1582,8 @@
                 booking: 'Street Food (~11–14 $)',
                 subway: 'À pied : 8–10 min depuis le Riu Plaza !',
                 desc: 'Le célèbre chariot poulet-riz sauce blanche/rouge de Midtown et les nouilles épicées faites main.',
-                tip: 'Attention à la sauce rouge chez Halal Guys : elle arrache vraiment, mettez-en très peu !'
+                tip: 'Attention à la sauce rouge chez Halal Guys : elle arrache vraiment, mettez-en très peu !',
+                keywords: ['halal guys', "xi'an"]
             },
             {
                 id: 'f14', district: 'Food & Rooftops', name: 'Nom Wah Tea Parlor & Joe\'s Shanghai (Chinatown)',
@@ -1544,7 +1592,8 @@
                 booking: 'Petit budget (~15–20 $)',
                 subway: 'Métro N/R/W → Canal St (16 min)',
                 desc: 'Plus ancien salon de dim sum de NYC (depuis 1920) et célèbres raviolis à la soupe (soup dumplings).',
-                tip: 'Doyers Street (où se trouve Nom Wah) est l\'une des ruelles les plus photogéniques de Chinatown.'
+                tip: 'Doyers Street (où se trouve Nom Wah) est l\'une des ruelles les plus photogéniques de Chinatown.',
+                keywords: ['nom wah', "joe's shanghai"]
             },
             {
                 id: 'f15', district: 'Food & Rooftops', name: 'Douceurs : Levain Bakery, Magnolia & Junior\'s',
@@ -1553,7 +1602,8 @@
                 booking: 'À emporter (~6–10 $)',
                 subway: 'Junior\'s Cheesecake est à 3 min à pied de votre hôtel !',
                 desc: 'Cookies géants ultra-moelleux (Levain), Banana Pudding (Magnolia) et vrai Cheesecake NY (Junior\'s).',
-                tip: 'Testez aussi le célèbre Cronut chez Dominique Ansel Bakery à SoHo (189 Spring St) !'
+                tip: 'Testez aussi le célèbre Cronut chez Dominique Ansel Bakery à SoHo (189 Spring St) !',
+                keywords: ['levain', 'magnolia', "junior's"]
             },
             {
                 id: 'f6', district: 'Food & Rooftops', name: 'Sylvia\'s Restaurant (Harlem Soul Food)',
@@ -1562,7 +1612,8 @@
                 booking: 'Réservation conseillée le dimanche',
                 subway: 'Métro 2/3 → 125 St (20 min)',
                 desc: 'La reine de la Soul Food à Harlem (Chicken & Waffles, mac & cheese). Alternative : Amy Ruth\'s.',
-                tip: 'Parfait le dimanche 28 fév juste après votre messe Gospel !'
+                tip: 'Parfait le dimanche 28 fév juste après votre messe Gospel !',
+                keywords: ["sylvia's", 'sylvias']
             },
             {
                 id: 'f7', district: 'Food & Rooftops', name: 'Hell\'s Kitchen (9th Avenue)',
@@ -1571,7 +1622,8 @@
                 booking: 'Quartier gourmand',
                 subway: 'À pied : 4 min de votre hôtel !',
                 desc: 'Des dizaines de restos authentiques et abordables juste derrière Times Square.',
-                tip: 'Évitez les chaînes attrape-touristes de Times Square : traversez juste jusqu\'à la 9e Avenue.'
+                tip: 'Évitez les chaînes attrape-touristes de Times Square : traversez juste jusqu\'à la 9e Avenue.',
+                keywords: ["hell's kitchen", 'hells kitchen']
             },
             {
                 id: 'f8', district: 'Food & Rooftops', name: '230 Fifth Rooftop Bar (Igloos d\'hiver)',
@@ -1580,7 +1632,8 @@
                 booking: 'Accès libre (consommation)',
                 subway: 'Métro N/R/W → 28 St (12 min)',
                 desc: 'Le rooftop le plus célèbre en hiver : igloos chauffés et vue directe sur l\'Empire State !',
-                tip: 'Ils prêtent même des peignoirs rouges bien chauds si vous sortez faire une photo.'
+                tip: 'Ils prêtent même des peignoirs rouges bien chauds si vous sortez faire une photo.',
+                keywords: ['230 fifth']
             },
             {
                 id: 'f9', district: 'Food & Rooftops', name: 'The Press Lounge (Rooftop Chauffé)',
@@ -1589,7 +1642,8 @@
                 booking: 'Tenue correcte conseillée',
                 subway: 'À pied : 12 min de votre hôtel',
                 desc: 'Vue panoramique à 360° sur la skyline et l\'Hudson, espace intérieur vitré chauffé.',
-                tip: 'Incroyable au coucher du soleil ou pour un dernier verre chic près de l\'hôtel.'
+                tip: 'Incroyable au coucher du soleil ou pour un dernier verre chic près de l\'hôtel.',
+                keywords: ['press lounge']
             },
             {
                 id: 'f10', district: 'Food & Rooftops', name: 'Stout NYC / Mustang Harry\'s (Avant-Match MSG)',
@@ -1598,7 +1652,8 @@
                 booking: 'Arrivez 2h avant le match',
                 subway: 'À 2 min à pied du Madison Square Garden',
                 desc: 'Les deux sports bars emblématiques des fans des Knicks et des Rangers.',
-                tip: 'Ambiance électrique garantie avant Rangers (26/02) et Knicks (27/02) !'
+                tip: 'Ambiance électrique garantie avant Rangers (26/02) et Knicks (27/02) !',
+                keywords: ['stout nyc', "mustang harry's"]
             }
         ];
 
@@ -1924,6 +1979,48 @@
         }
 
         /* =====================================================================
+           PLANNING SYNC HELPER (DETECT IF SPOT IS ALREADY IN PLANNING)
+           ===================================================================== */
+        function normalizeForMatch(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function getSpotPlannedDays(spot) {
+            const matchedDays = [];
+            const keywords = (spot.keywords && spot.keywords.length)
+                ? spot.keywords.map(normalizeForMatch)
+                : [normalizeForMatch(spot.name)];
+
+            TRIP_DAYS.forEach((day, idx) => {
+                const dayCode = `J${idx + 1}`;
+                let isPlanned = false;
+
+                // Fixed Madison Square Garden games
+                if (spot.id === 's21') {
+                    if (day.id === '2027-02-27') isPlanned = true;
+                    if (day.id === '2027-02-26' && state.optionalGames.rangers) isPlanned = true;
+                }
+
+                // Check user & default day notes
+                if (!isPlanned) {
+                    const notes = state.dayNotes[day.id] || [];
+                    isPlanned = notes.some(n => {
+                        if (n.spotId && n.spotId === spot.id) return true;
+                        const normText = normalizeForMatch(n.text);
+                        return keywords.some(kw => kw && normText.includes(kw));
+                    });
+                }
+
+                if (isPlanned) matchedDays.push(dayCode);
+            });
+
+            return matchedDays;
+        }
+
+        /* =====================================================================
            UI HELPERS: TOASTS, CLIPBOARD, THEME & NAVIGATION
            ===================================================================== */
         function showToast(message, type = 'success') {
@@ -1991,6 +2088,8 @@
                     ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold text-amber-600 dark:text-amber-400 bg-amber-500/15 transition-colors'
                     : 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-colors';
             });
+
+            if (tabId === 'explore') renderExplore();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2252,7 +2351,10 @@
                 if (spots.length) {
                     html += `<optgroup label="— ${dist} —">`;
                     spots.forEach(s => {
-                        html += `<option value="${s.id}">${s.name}</option>`;
+                        const plannedDays = getSpotPlannedDays(s);
+                        const prefix = plannedDays.length ? `✅ ` : '';
+                        const suffix = plannedDays.length ? ` (${plannedDays.join(', ')})` : '';
+                        html += `<option value="${s.id}">${prefix}${s.name}${suffix}</option>`;
                     });
                     html += `</optgroup>`;
                 }
@@ -2360,6 +2462,7 @@
             state.dayNotes[toDayId].push(item);
             saveState();
             renderPlanner();
+            renderExplore();
             const targetDay = TRIP_DAYS.find(d => d.id === toDayId);
             showToast(`Activité déplacée vers ${targetDay ? targetDay.short : toDayId} !`);
         }
@@ -2518,6 +2621,7 @@
 
                 state.dayNotes[dayId].push({
                     id: 'n_' + Date.now(),
+                    spotId: evalRes.spot.id,
                     slot,
                     text: `${evalRes.spot.name} (${evalRes.spot.address})`,
                     optLevel: evalRes.level,
@@ -2527,6 +2631,7 @@
                 });
                 saveState();
                 renderPlanner();
+                renderExplore();
                 showToast(evalRes.level === 'optimal' ? '✅ Ajouté ! Trajet & horaire optimisés.' : `${evalRes.badge} — Ajouté au planning.`);
             } else {
                 const text = input.value.trim();
@@ -2537,6 +2642,7 @@
                 state.dayNotes[dayId].push({ id: 'n_' + Date.now(), slot, text, done: false });
                 saveState();
                 renderPlanner();
+                renderExplore();
                 showToast('Activité personnalisée ajoutée !');
             }
         }
@@ -2546,6 +2652,7 @@
                 state.dayNotes[dayId].splice(idx, 1);
                 saveState();
                 renderPlanner();
+                renderExplore();
             }
         }
 
@@ -2555,6 +2662,7 @@
             saveState();
             renderOptionalGamesUI();
             renderPlanner();
+            renderExplore();
             showToast('Planning réinitialisé (Knicks + NHL) !');
         }
 
@@ -2566,6 +2674,7 @@
             saveState();
             renderOptionalGamesUI();
             renderPlanner();
+            renderExplore();
             showToast(state.optionalGames[key] ? 'Match ajouté à votre planning !' : 'Match retiré du planning.');
         }
 
@@ -2722,6 +2831,11 @@
 
             const query = (document.getElementById('spots-search')?.value || '').trim().toLowerCase();
 
+            let totalPlanned = 0;
+            NYC_SPOTS.forEach(s => {
+                if (getSpotPlannedDays(s).length > 0) totalPlanned++;
+            });
+
             const filtered = NYC_SPOTS.filter(s => {
                 const matchDistrict = state.activeDistrict === 'Tous' || s.district === state.activeDistrict;
                 const matchQuery = !query ||
@@ -2738,11 +2852,16 @@
 
             filtered.forEach(spot => {
                 const visited = state.visitedSpots.includes(spot.id);
+                const plannedDays = getSpotPlannedDays(spot);
+                const isPlanned = plannedDays.length > 0;
+
                 const card = document.createElement('div');
                 card.className = `p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
                     visited
                         ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/40'
-                        : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-amber-400/50'
+                        : isPlanned
+                            ? 'bg-slate-50 dark:bg-slate-800/45 border-emerald-500/35 dark:border-emerald-500/30 hover:border-emerald-400/60'
+                            : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-amber-400/50'
                 }`;
 
                 card.innerHTML = `
@@ -2751,6 +2870,7 @@
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${spot.district}</span>
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">${spot.booking}</span>
+                                ${isPlanned ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30" title="Déjà inscrit dans votre planning">✅ Planifié (${plannedDays.join(', ')})</span>` : ''}
                             </div>
                             <button onclick="toggleSpot('${spot.id}')" title="Marquer comme visité" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition-colors ${
                                 visited ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-amber-500'
@@ -2760,7 +2880,10 @@
                         </div>
 
                         <div>
-                            <h3 class="font-extrabold text-sm sm:text-base ${visited ? 'line-through text-slate-400' : ''}">${spot.name}</h3>
+                            <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5 ${visited ? 'line-through text-slate-400' : ''}">
+                                ${isPlanned ? '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-black shrink-0" title="Dans le planning">✓</span>' : ''}
+                                <span>${spot.name}</span>
+                            </h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${spot.desc}</p>
                         </div>
 
@@ -2787,7 +2910,7 @@
                 grid.appendChild(card);
             });
 
-            document.getElementById('spots-counter').textContent = `${state.visitedSpots.length} / ${NYC_SPOTS.length} visités`;
+            document.getElementById('spots-counter').textContent = `✅ ${totalPlanned} planifiés • ${state.visitedSpots.length}/${NYC_SPOTS.length} visités`;
         }
 
         function toggleSpot(id) {
