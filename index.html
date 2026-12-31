@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#070C18">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="NYC 2027">
     <link rel="apple-touch-icon" href="./icon.png">
@@ -19,14 +19,15 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         nyc: {
                             gold: '#F59E0B',
                             knicksBlue: '#006BB6',
                             knicksOrange: '#F58426',
-                            navy: '#0B1120',
-                            card: '#131C31',
+                            navy: '#070C18',
+                            card: '#111A2E',
                         }
                     }
                 }
@@ -34,10 +35,10 @@
         }
     </script>
 
-    <!-- Google Font: Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
         html {
@@ -48,6 +49,10 @@
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -56,10 +61,10 @@
             scrollbar-width: none;
         }
         .tab-panel {
-            animation: fadeIn 0.22s ease-out;
+            animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .ticket-divider {
@@ -67,33 +72,52 @@
             background-size: 12px 1px;
             background-repeat: repeat-x;
         }
+        .nyc-card {
+            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+        }
+        .dark .nyc-card {
+            box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+        button, a {
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-nyc-navy dark:text-slate-100 min-h-screen pb-24 md:pb-10 transition-colors duration-200">
+<body class="relative bg-slate-100/90 text-slate-900 dark:bg-nyc-navy dark:text-slate-100 min-h-screen pb-28 md:pb-12 transition-colors duration-300 selection:bg-amber-500/30">
+
+    <!-- Ambient NYC Background Glow -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[42rem] h-[26rem] rounded-full bg-amber-400/15 dark:bg-amber-500/10 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-blue-500/10 dark:bg-blue-600/10 blur-3xl"></div>
+        <div class="absolute bottom-0 -left-24 w-[24rem] h-[24rem] rounded-full bg-indigo-500/10 dark:bg-indigo-600/10 blur-3xl"></div>
+    </div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Top Header / Desktop Navigation -->
-    <header class="sticky top-0 z-40 backdrop-blur-lg bg-white/85 dark:bg-nyc-navy/85 border-b border-slate-200 dark:border-slate-800">
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-nyc-navy/80 border-b border-slate-200/80 dark:border-white/10 shadow-sm shadow-slate-900/5">
         <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
-            <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-orange-500/20">
+            <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-blue-600 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-lg shadow-orange-500/25 ring-2 ring-white/20 group-hover:scale-105 transition-transform">
                     NYC
                 </div>
                 <div>
-                    <div class="font-extrabold text-sm sm:text-base tracking-tight leading-none">
-                        COM'ON <span class="text-amber-500">NYC 2027</span>
+                    <div class="font-display font-extrabold text-sm sm:text-base tracking-tight leading-none">
+                        COM'ON <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">NYC 2027</span>
                     </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                         24 Fév – 2 Mars • Manhattan
                     </div>
                 </div>
             </button>
 
             <!-- Desktop Tabs -->
-            <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl">
+            <nav class="hidden md:flex items-center gap-1 bg-slate-200/70 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/5 p-1 rounded-2xl">
                 <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Accueil</button>
                 <button data-nav="travel" onclick="switchTab('travel')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Planning & Vols</button>
                 <button data-nav="sport" onclick="switchTab('sport')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Game Time</button>
@@ -118,45 +142,50 @@
 
         <!-- ==================== TAB 1: ACCUEIL (HOME) ==================== -->
         <section id="tab-home" class="tab-panel hidden space-y-6">
-            <!-- Hero Banner with Live Countdown -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-8 shadow-xl border border-slate-800">
-                <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-24 -left-16 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <!-- Hero Banner with Live Countdown & NYC Skyline SVG -->
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-[#0e1b38] to-[#1a1333] text-white p-6 sm:p-9 shadow-2xl shadow-blue-950/40 border border-white/10">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/25 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Decorative NYC Skyline Silhouette -->
+                <svg class="pointer-events-none absolute bottom-0 right-0 w-full max-w-2xl h-28 sm:h-36 opacity-[0.12] text-amber-200" viewBox="0 0 800 160" fill="currentColor" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+                    <path d="M0,160 L0,130 L28,130 L28,98 L54,98 L54,120 L78,120 L78,74 L92,74 L92,58 L100,58 L100,32 L104,32 L104,58 L112,58 L112,74 L126,74 L126,112 L152,112 L152,85 L186,85 L186,125 L212,125 L212,64 L230,64 L230,44 L236,14 L242,44 L242,64 L260,64 L260,118 L292,118 L292,90 L330,90 L330,122 L365,122 L365,52 L382,36 L399,52 L399,122 L430,122 L430,82 L462,82 L462,110 L490,110 L490,46 L508,46 L508,28 L514,4 L520,28 L520,46 L538,46 L538,116 L572,116 L572,78 L606,78 L606,105 L635,105 L635,68 L658,68 L658,124 L692,124 L692,92 L730,92 L730,118 L765,118 L765,86 L800,86 L800,160 Z"/>
+                </svg>
 
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div class="space-y-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                    <div class="space-y-2.5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-inner">
                             <span>🗽</span> Premium Trip 2027 • 7 Jours / 6 Nuits
                         </div>
-                        <h1 class="text-2xl sm:text-4xl font-black tracking-tight">
-                            Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">New York</span>
+                        <h1 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight leading-tight">
+                            Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-amber-500">New York</span>
                         </h1>
-                        <p class="text-slate-300 text-sm sm:text-base max-w-lg">
-                            Du <strong>24 février au 2 mars 2027</strong> (retour en France le mercredi 3 mars). Séjour au cœur de Manhattan avec vos 2 matchs au Madison Square Garden (NHL + NBA) !
+                        <p class="text-slate-300/90 text-sm sm:text-base max-w-lg leading-relaxed">
+                            Du <strong class="text-white">24 février au 2 mars 2027</strong> (retour en France le mercredi 3 mars). Séjour au cœur de Manhattan avec vos 2 matchs au Madison Square Garden (NHL + NBA) !
                         </p>
                     </div>
 
                     <!-- Countdown Box -->
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shrink-0">
-                        <div class="text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-2 text-center" id="countdown-label">
+                    <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-4 sm:p-5 shrink-0 shadow-xl ring-1 ring-inset ring-white/10">
+                        <div class="text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-2.5 text-center" id="countdown-label">
                             Départ dans
                         </div>
-                        <div class="grid grid-cols-4 gap-2.5 text-center">
-                            <div class="bg-slate-900/60 rounded-xl px-2.5 py-2 min-w-[54px]">
-                                <div id="cd-days" class="text-xl sm:text-2xl font-black tabular-nums">--</div>
-                                <div class="text-[10px] text-slate-400 uppercase font-semibold">Jours</div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-slate-950/65 border border-white/10 rounded-2xl px-2.5 py-2.5 min-w-[56px]">
+                                <div id="cd-days" class="text-xl sm:text-2xl font-display font-extrabold tabular-nums">--</div>
+                                <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Jours</div>
                             </div>
-                            <div class="bg-slate-900/60 rounded-xl px-2.5 py-2 min-w-[54px]">
-                                <div id="cd-hours" class="text-xl sm:text-2xl font-black tabular-nums">--</div>
-                                <div class="text-[10px] text-slate-400 uppercase font-semibold">Heures</div>
+                            <div class="bg-slate-950/65 border border-white/10 rounded-2xl px-2.5 py-2.5 min-w-[56px]">
+                                <div id="cd-hours" class="text-xl sm:text-2xl font-display font-extrabold tabular-nums">--</div>
+                                <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Heures</div>
                             </div>
-                            <div class="bg-slate-900/60 rounded-xl px-2.5 py-2 min-w-[54px]">
-                                <div id="cd-mins" class="text-xl sm:text-2xl font-black tabular-nums">--</div>
-                                <div class="text-[10px] text-slate-400 uppercase font-semibold">Min</div>
+                            <div class="bg-slate-950/65 border border-white/10 rounded-2xl px-2.5 py-2.5 min-w-[56px]">
+                                <div id="cd-mins" class="text-xl sm:text-2xl font-display font-extrabold tabular-nums">--</div>
+                                <div class="text-[10px] text-slate-400 uppercase font-semibold mt-0.5">Min</div>
                             </div>
-                            <div class="bg-slate-900/60 rounded-xl px-2.5 py-2 min-w-[54px]">
-                                <div id="cd-secs" class="text-xl sm:text-2xl font-black tabular-nums text-amber-400">--</div>
-                                <div class="text-[10px] text-slate-400 uppercase font-semibold">Sec</div>
+                            <div class="bg-slate-950/65 border border-amber-400/25 rounded-2xl px-2.5 py-2.5 min-w-[56px]">
+                                <div id="cd-secs" class="text-xl sm:text-2xl font-display font-extrabold tabular-nums text-amber-400">--</div>
+                                <div class="text-[10px] text-amber-300/80 uppercase font-semibold mt-0.5">Sec</div>
                             </div>
                         </div>
                     </div>
@@ -165,38 +194,57 @@
 
             <!-- Live Dual Clocks & Quick Stats -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
                     <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <span>🇫🇷</span> Heure France
                     </div>
-                    <div id="clock-paris" class="text-xl sm:text-2xl font-extrabold mt-1 tabular-nums">--:--</div>
+                    <div id="clock-paris" class="text-2xl font-display font-extrabold mt-1 tabular-nums">--:--</div>
                     <div class="text-[11px] text-slate-400">CET (UTC+1)</div>
                 </div>
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
                     <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <span>🇺🇸</span> New York (-6h)
                     </div>
-                    <div id="clock-nyc" class="text-xl sm:text-2xl font-extrabold mt-1 text-amber-500 tabular-nums">--:--</div>
+                    <div id="clock-nyc" class="text-2xl font-display font-extrabold mt-1 text-amber-500 tabular-nums">--:--</div>
                     <div class="text-[11px] text-slate-400">EST (UTC-5)</div>
                 </div>
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm cursor-pointer hover:border-blue-500/50 transition-colors" onclick="switchTab('sport')">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 cursor-pointer hover:border-sky-500/60 hover:-translate-y-0.5 transition-all" onclick="switchTab('sport')">
                     <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <span>🏒</span> Match NHL
                     </div>
-                    <div class="text-base sm:text-lg font-extrabold mt-1 text-sky-500 leading-tight">Rangers vs Caps</div>
+                    <div class="text-base sm:text-lg font-display font-extrabold mt-1 text-sky-500 leading-tight">Rangers vs Caps</div>
                     <div class="text-[11px] text-slate-400">Ven. 26 fév • 19h00</div>
                 </div>
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm cursor-pointer hover:border-amber-500/50 transition-colors" onclick="switchTab('sport')">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-2xl p-4 cursor-pointer hover:border-amber-500/60 hover:-translate-y-0.5 transition-all" onclick="switchTab('sport')">
                     <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <span>🏀</span> Grand Match
                     </div>
-                    <div class="text-base sm:text-lg font-extrabold mt-1 text-amber-500 leading-tight">Knicks vs 76ers</div>
+                    <div class="text-base sm:text-lg font-display font-extrabold mt-1 text-amber-500 leading-tight">Knicks vs 76ers</div>
                     <div class="text-[11px] text-slate-400">Sam. 27 fév • 20h30</div>
                 </div>
             </div>
 
+            <!-- Live NYC Weather Widget -->
+            <div id="nyc-weather-card" class="nyc-card bg-gradient-to-r from-white via-white to-sky-50/70 dark:from-nyc-card dark:via-nyc-card dark:to-sky-950/30 border border-slate-200/80 dark:border-white/10 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="weather-icon" class="w-12 h-12 rounded-2xl bg-sky-500/15 text-2xl flex items-center justify-center shrink-0">🌤️</div>
+                    <div>
+                        <div class="text-[11px] uppercase font-extrabold tracking-wider text-sky-600 dark:text-sky-400">Météo en direct • Manhattan</div>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span id="weather-temp" class="text-xl sm:text-2xl font-display font-extrabold">--°C</span>
+                            <span id="weather-temp-f" class="text-xs font-bold text-slate-500 dark:text-slate-400">(--°F)</span>
+                            <span id="weather-desc" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Chargement...</span>
+                        </div>
+                        <div id="weather-extra" class="text-xs text-slate-500 dark:text-slate-400">Fin février à NYC : 0°C à 8°C en moyenne (prévoyez couches chaudes).</div>
+                    </div>
+                </div>
+                <button onclick="fetchNYCWeather(true)" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition-colors shrink-0">
+                    ↻ Actualiser
+                </button>
+            </div>
+
             <!-- Action Alert: ESTA + Quick Copy -->
-            <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="nyc-card bg-amber-50/90 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
                         🛂
@@ -221,7 +269,7 @@
             </div>
 
             <!-- Interactive Pre-departure Checklist -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
@@ -254,8 +302,8 @@
         <!-- ==================== TAB 2: PLANNING, VOLS & HÔTEL ==================== -->
         <section id="tab-travel" class="tab-panel space-y-6">
 
-            <!-- Interactive Day-by-Day Itinerary (Prominent at top) -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+            <!-- Interactive Day-by-Day Itinerary -->
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-extrabold uppercase mb-1.5">
@@ -265,7 +313,7 @@
                             <span>📅</span> Mon Planning Jour par Jour
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                            Organisé par quartier pour limiter les trajets. Cliquez sur une activité pour la cocher, ou ajoutez vos propres idées !
+                            Cochez une activité, déplacez-la vers un autre jour (J1–J7) en 1 clic, ou ajoutez vos propres adresses !
                         </p>
                     </div>
                     <button onclick="resetPlannerToDefault()" class="self-start sm:self-center px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors shrink-0">
@@ -281,7 +329,7 @@
             </div>
 
             <!-- Departure Airport Selector & Flights -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
@@ -430,7 +478,7 @@
             </div>
 
             <!-- Hotel Card -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm">
+            <div class="nyc-card bg-gradient-to-br from-white to-amber-50/40 dark:from-nyc-card dark:to-amber-950/15 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="space-y-1.5">
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold">
@@ -459,8 +507,9 @@
         <!-- ==================== TAB 3: GAME TIME (SPORT) ==================== -->
         <section id="tab-sport" class="tab-panel hidden space-y-6">
             <!-- Marquee Included Match: Knicks vs 76ers -->
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#006BB6] via-blue-900 to-[#111827] text-white p-6 sm:p-8 shadow-xl border border-blue-500/30">
-                <div class="absolute top-0 right-0 w-72 h-72 bg-[#F58426]/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#005a9e] via-[#0c234d] to-[#0b1120] text-white p-6 sm:p-9 shadow-2xl shadow-blue-950/40 border border-blue-400/25">
+                <div class="absolute -top-16 right-0 w-80 h-80 bg-[#F58426]/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-16 w-72 h-72 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -475,7 +524,7 @@
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-6 py-2">
                         <div class="text-center sm:text-left">
                             <div class="text-xs uppercase tracking-widest text-blue-200 font-bold">Champions NBA 2026</div>
-                            <div class="text-2xl sm:text-3xl font-black tracking-tight">NEW YORK KNICKS</div>
+                            <div class="text-2xl sm:text-3xl font-display font-black tracking-tight">NEW YORK KNICKS</div>
                             <div class="text-xs text-amber-300 font-semibold mt-0.5">Jalen Brunson</div>
                         </div>
 
@@ -485,7 +534,7 @@
 
                         <div class="text-center sm:text-right">
                             <div class="text-xs uppercase tracking-widest text-blue-200 font-bold">Challengers</div>
-                            <div class="text-2xl sm:text-3xl font-black tracking-tight">PHILADELPHIA 76ERS</div>
+                            <div class="text-2xl sm:text-3xl font-display font-black tracking-tight">PHILADELPHIA 76ERS</div>
                             <div class="text-xs text-amber-300 font-semibold mt-0.5">LeBron James</div>
                         </div>
                     </div>
@@ -518,8 +567,8 @@
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Rangers vs Capitals (Highlighted First since user attends) -->
-                    <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4">
+                    <!-- Rangers vs Capitals -->
+                    <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold">NHL • HOCKEY SUR GLACE</span>
@@ -537,7 +586,7 @@
                     </div>
 
                     <!-- Nets vs Sixers -->
-                    <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-4 opacity-85">
+                    <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 flex flex-col justify-between gap-4 opacity-90">
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-slate-700 text-xs font-extrabold">NBA • BASKETBALL</span>
@@ -560,8 +609,9 @@
         <!-- ==================== TAB 4: EXPLORER & MÉTRO ==================== -->
         <section id="tab-explore" class="tab-panel hidden space-y-6">
             <!-- OMNY Interactive Metro Tracker -->
-            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-slate-700">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 text-white rounded-[2rem] p-5 sm:p-6 shadow-xl border border-white/10">
+                <div class="absolute -top-16 -right-16 w-56 h-56 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
                     <div class="space-y-2 max-w-xl">
                         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">
                             <span>🚇</span> OMNY • Compteur Métro Sans Contact
@@ -600,25 +650,40 @@
                 </div>
             </div>
 
-            <!-- Interactive Metro & Bus Assistant from Riu Plaza Hotel -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-extrabold uppercase mb-1">
-                            <span>🚇🚌</span> Assistant Métro & Bus • Départ Riu Plaza
+            <!-- Google My Maps Quick Access Card -->
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">📍</div>
+                        <div>
+                            <div class="font-extrabold text-sm sm:text-base">Ma Carte Google My Maps (NYC 2027)</div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Collez une seule fois le lien de partage de votre carte My Maps pour l'ouvrir en 1 clic sur place.</p>
                         </div>
-                        <h2 class="text-lg sm:text-xl font-black">Comment y aller sans réfléchir ?</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                            Choisissez votre destination : lignes exactes, direction, station proche de l'hôtel et itinéraire GPS en 1 clic.
-                        </p>
                     </div>
+                    <a id="mymaps-open-btn" href="https://www.google.com/maps/d/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm text-center shrink-0 shadow-sm">
+                        🗺️ Ouvrir ma carte ↗
+                    </a>
+                </div>
+                <form onsubmit="saveMyMapsUrl(event)" class="flex gap-2">
+                    <input id="mymaps-url-input" type="url" placeholder="https://www.google.com/maps/d/..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white font-bold text-xs shrink-0">Enregistrer</button>
+                </form>
+            </div>
+
+            <!-- Interactive Metro & Bus Assistant from Riu Plaza Hotel -->
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-extrabold uppercase mb-1">
+                        <span>🚇🚌</span> Assistant Métro & Bus • Départ Riu Plaza
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-black">Comment y aller sans réfléchir ?</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        Choisissez votre destination : lignes exactes, direction, station proche de l'hôtel et itinéraire GPS en 1 clic.
+                    </p>
                 </div>
 
                 <!-- Destination Dropdown -->
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <select id="transit-select" onchange="renderTransitResult()" class="flex-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    </select>
-                </div>
+                <select id="transit-select" onchange="renderTransitResult()" class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"></select>
 
                 <!-- Dynamic Transit Card Result -->
                 <div id="transit-result" class="rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-4 space-y-3"></div>
@@ -627,15 +692,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
                     <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70">
                         <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">⚪ Express vs ⚫ Local</div>
-                        <p class="text-slate-600 dark:text-slate-400">Sur le plan, un <strong>point blanc</strong> = Express + Local. Un <strong>point noir</strong> = Local uniquement (s'arrête partout).</p>
+                        <p class="text-slate-600 dark:text-slate-400">Un <strong>point blanc</strong> = Express + Local. Un <strong>point noir</strong> = Local uniquement (s'arrête partout).</p>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70">
                         <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">🚌 Prendre le Bus (MTA)</div>
-                        <p class="text-slate-600 dark:text-slate-400">Même tarif OMNY (3 $) que le métro, avec <strong>1 correspondance gratuite</strong> métro ↔ bus sous 2h. Idéal pour traverser d'Est en Ouest (ex: Bus M42).</p>
+                        <p class="text-slate-600 dark:text-slate-400">Même tarif OMNY (3 $) avec <strong>1 correspondance gratuite</strong> métro ↔ bus sous 2h. Top pour Est-Ouest (Bus M42).</p>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70">
                         <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">📍 Vos stations à l'hôtel</div>
-                        <p class="text-slate-600 dark:text-slate-400"><strong>42 St–Port Authority</strong> (A/C/E, 3 min), <strong>49 St</strong> (N/R/W, 4 min), <strong>50 St</strong> (1, 5 min) et <strong>Times Sq</strong> (1/2/3/7/S, 5 min).</p>
+                        <p class="text-slate-600 dark:text-slate-400"><strong>42 St–Port Authority</strong> (A/C/E, 3 min), <strong>49 St</strong> (N/R/W, 4 min), <strong>50 St</strong> (1, 5 min) et <strong>Times Sq</strong> (1/2/3/7/S).</p>
                     </div>
                 </div>
             </div>
@@ -645,23 +710,23 @@
                 <div class="text-2xl">⛴️</div>
                 <div>
                     <div class="font-extrabold text-emerald-900 dark:text-emerald-300 text-sm sm:text-base">
-                        Bon Plan : Le Ferry Gratuit de Staten Island
+                        Bon Plan : Ferry Gratuit de Staten Island + Empire Outlets
                     </div>
                     <p class="text-xs sm:text-sm text-emerald-800 dark:text-slate-300 mt-0.5">
-                        Une traversée de 25 minutes (aller simple) <strong>100% gratuite</strong> offrant l'une des plus belles vues sur la Statue de la Liberté et la skyline de Manhattan. Parfait pour les photos !
+                        Traversée de 25 min <strong>100% gratuite</strong> face à la Statue de la Liberté — et juste à la sortie du terminal se trouve <strong>Empire Outlets</strong> (Nike Factory, Levi's, Columbia) !
                     </p>
                 </div>
             </div>
 
             <!-- Neighborhoods & Must-See Checklist -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-                            <span>🗺️</span> Monuments, Adresses, Horaires & Astuces
+                            <span>🗺️</span> Monuments, Food, Rooftops & Bonnes Affaires
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                            Tout est prêt : adresse exacte, horaires d'ouverture, métro depuis l'hôtel et bouton GPS direct.
+                            Adresses exactes, horaires d'ouverture, métro depuis l'hôtel et itinéraire GPS direct.
                         </p>
                     </div>
                     <div class="text-sm font-bold text-amber-500" id="spots-counter">0 / 0 visités</div>
@@ -669,7 +734,7 @@
 
                 <!-- Search bar -->
                 <div class="relative">
-                    <input id="spots-search" type="text" oninput="renderExplore()" placeholder="Rechercher un monument, un quartier, un musée..." class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input id="spots-search" type="text" oninput="renderExplore()" placeholder="Rechercher un monument, un burger, un rooftop, un outlet..." class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     <span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
                 </div>
 
@@ -686,7 +751,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                 <!-- NYC Shopping & Tax Calculator -->
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
                         <h2 class="text-lg font-extrabold flex items-center gap-2">
                             <span>🛍️</span> Calculateur Taxes NY (8,875%)
@@ -709,7 +774,7 @@
 
                         <div class="flex items-center justify-between text-xs text-slate-500">
                             <span>Taux estimé (1 $ = €)</span>
-                            <input id="eur-rate" type="number" step="0.01" value="0.92" oninput="calculateTax(); calculateTip();" class="w-20 text-right rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-1 font-bold">
+                            <input id="eur-rate" type="number" step="0.01" value="0.92" oninput="calculateTax(); calculateTip(); renderBudget();" class="w-20 text-right rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-1 font-bold">
                         </div>
 
                         <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-1.5">
@@ -730,7 +795,7 @@
                 </div>
 
                 <!-- NYC Tip Calculator -->
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
                         <h2 class="text-lg font-extrabold flex items-center gap-2">
                             <span>🍽️</span> Calculateur de Pourboire (Tips)
@@ -780,10 +845,111 @@
                 </div>
             </div>
 
+            <!-- US <-> FR Size Converter + Budget & Customs Tracker -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- US Size Converter -->
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold flex items-center gap-2">
+                            <span>👟</span> Convertisseur Tailles US ↔ FR
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Indispensable en rayon chez T.J. Maxx, Marshalls, Nordstrom Rack & Outlets.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <select id="size-category" onchange="populateSizeOptions()" class="rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none">
+                            <option value="shoes_m">Chaussures Homme</option>
+                            <option value="shoes_w">Chaussures Femme</option>
+                            <option value="tops">Hauts / Vestes</option>
+                            <option value="jeans">Jeans / Pantalons</option>
+                        </select>
+                        <select id="size-fr-select" onchange="renderSizeResult()" class="rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none"></select>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Taille à chercher aux USA</div>
+                            <div id="size-us-result" class="text-2xl font-display font-extrabold text-amber-400 mt-0.5">--</div>
+                        </div>
+                        <div id="size-us-note" class="text-xs text-slate-300 text-right max-w-[160px]">--</div>
+                    </div>
+                </div>
+
+                <!-- Budget & Customs 430 EUR Tracker -->
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-extrabold flex items-center gap-2">
+                                <span>💶</span> Budget & Jauge Douane (430 €)
+                            </h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                Franchise avion : 430 € d'achats shopping par personne sans taxe au retour.
+                            </p>
+                        </div>
+                        <span id="budget-total-eur" class="text-sm font-extrabold text-amber-500 shrink-0">0 €</span>
+                    </div>
+
+                    <!-- Customs Bar -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span>🛍️ Shopping (Douane)</span>
+                            <span id="customs-text">0 € / 430 €</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="customs-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div id="customs-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Encore 430 € de marge douanière.</div>
+                    </div>
+
+                    <!-- Add Expense Form -->
+                    <form onsubmit="addExpense(event)" class="grid grid-cols-12 gap-2">
+                        <input id="exp-label" type="text" placeholder="Ex: Sneakers Nike, Shake Shack..." class="col-span-5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-semibold focus:outline-none">
+                        <input id="exp-amount" type="number" min="0" step="0.01" placeholder="$ USD" class="col-span-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs font-bold focus:outline-none">
+                        <select id="exp-cat" class="col-span-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-2 text-xs font-bold focus:outline-none">
+                            <option value="shopping">🛍️ Shopping</option>
+                            <option value="food">🍔 Food</option>
+                            <option value="other">🎟️ Autre</option>
+                        </select>
+                        <button type="submit" class="col-span-12 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-bold text-xs">+ Ajouter la dépense</button>
+                    </form>
+
+                    <!-- Expense List -->
+                    <div id="expenses-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- Backup & Share Planning Card -->
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div>
+                    <h2 class="text-lg font-extrabold flex items-center gap-2">
+                        <span>💾</span> Sauvegarde & Partage du Planning
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        Exportez votre programme personnalisé en fichier ou copiez un code pour le partager avec vos compagnons de voyage.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportDataFile()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-bold text-xs sm:text-sm">
+                        ⬇️ Télécharger sauvegarde (.json)
+                    </button>
+                    <button onclick="copyShareCode()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">
+                        📋 Copier code de partage
+                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700">
+                        ⬆️ Importer fichier (.json)
+                        <input type="file" accept=".json" onchange="importDataFile(event)" class="hidden">
+                    </label>
+                </div>
+                <form onsubmit="importShareCode(event)" class="flex gap-2">
+                    <input id="share-code-input" type="text" placeholder="Coller un code de partage reçu ici..." class="flex-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs focus:outline-none">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0">Charger</button>
+                </form>
+            </div>
+
             <!-- Unit Converter & Practical Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Unit Converter -->
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 space-y-3">
                     <h3 class="font-extrabold flex items-center gap-2"><span>📏</span> Convertisseur US</h3>
                     <div class="space-y-2">
                         <div class="flex items-center gap-2">
@@ -802,7 +968,7 @@
                 </div>
 
                 <!-- Practical Info -->
-                <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-2 text-xs sm:text-sm">
+                <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 space-y-2 text-xs sm:text-sm">
                     <h3 class="font-extrabold text-base flex items-center gap-2"><span>🔌</span> Pratique sur place</h3>
                     <p class="text-slate-600 dark:text-slate-300"><strong>Prises :</strong> Adaptateur Europe / USA indispensable.</p>
                     <p class="text-slate-600 dark:text-slate-300"><strong>Paiement :</strong> Choisissez toujours de payer en <strong>USD</strong> sur le terminal CB.</p>
@@ -810,7 +976,7 @@
                 </div>
 
                 <!-- Emergency 911 -->
-                <div class="bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-3xl p-5 shadow-sm flex flex-col justify-between gap-2">
+                <div class="nyc-card bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-3xl p-5 flex flex-col justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-rose-700 dark:text-rose-400 text-base flex items-center gap-2">
                             <span>🚨</span> Urgences USA : 911
@@ -825,16 +991,13 @@
                 </div>
             </div>
 
-            <!-- Insider NYC Tips Section ("Astuces à connaître") -->
-            <div class="bg-white dark:bg-nyc-card border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+            <!-- Insider NYC Tips Section -->
+            <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-extrabold uppercase mb-1">
                         <span>💡</span> Guide de Survie New-Yorkais
                     </div>
                     <h2 class="text-lg sm:text-xl font-black">Les Astuces Indispensables à Connaître</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                        Tous les réflexes de pro pour éviter les pièges, gagner du temps et profiter à 100% de vos matchs et visites.
-                    </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
@@ -843,9 +1006,9 @@
                             <span>🏀🏒</span> Matchs au Madison Square Garden
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
-                            <li><strong>Sacs :</strong> Pas de gros sac à dos ! Prenez un petit sac (doit tenir sous le siège) pour passer la sécurité vite.</li>
-                            <li><strong>Arrivée :</strong> Venez 1h avant pour voir l'échauffement des joueurs et l'hymne américain.</li>
-                            <li><strong>Paiement :</strong> Le MSG est 100% <em>cashless</em> (CB ou Apple/Google Pay uniquement).</li>
+                            <li><strong>Sacs :</strong> Pas de gros sac à dos ! Prenez un petit sac (doit tenir sous le siège).</li>
+                            <li><strong>Arrivée :</strong> Venez 1h avant pour voir l'échauffement et l'hymne américain.</li>
+                            <li><strong>Paiement :</strong> Le MSG est 100% <em>cashless</em> (CB ou Apple/Google Pay).</li>
                         </ul>
                     </div>
 
@@ -854,9 +1017,9 @@
                             <span>🚇</span> Pièges du Métro à éviter
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
-                            <li><strong>Direction :</strong> Certaines petites stations ont des entrées séparées <em>Uptown</em> et <em>Downtown</em> : vérifiez le panneau <strong>avant</strong> de passer votre CB !</li>
-                            <li><strong>Wagon vide :</strong> Si un wagon est totalement vide en heure de pointe, évitez-le (souvent clim HS ou odeur).</li>
-                            <li><strong>OMNY :</strong> Utilisez toujours la <strong>même</strong> carte (ou le même téléphone) pour atteindre le plafond gratuit de 35 $.</li>
+                            <li><strong>Direction :</strong> Vérifiez le panneau <em>Uptown</em> / <em>Downtown</em> <strong>avant</strong> de passer votre CB.</li>
+                            <li><strong>Wagon vide :</strong> Si un wagon est vide en heure de pointe, évitez-le.</li>
+                            <li><strong>OMNY :</strong> Utilisez toujours la <strong>même</strong> carte/téléphone pour atteindre le plafond gratuit de 35 $.</li>
                         </ul>
                     </div>
 
@@ -865,9 +1028,9 @@
                             <span>🍔</span> Restos, Eau & Toilettes gratuites
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
-                            <li><strong>Eau gratuite :</strong> Demandez de la <em>« Tap water »</em> au resto, elle est gratuite et servie avec glaçons.</li>
-                            <li><strong>Toilettes propres :</strong> Bryant Park (les plus célèbres !), Grand Central, Macy's, Chelsea Market, et les lobbies de grands hôtels.</li>
-                            <li><strong>Notes d'hygiène :</strong> Privilégiez les restos avec un grand <strong>« A » bleu</strong> affiché en vitrine.</li>
+                            <li><strong>Eau gratuite :</strong> Demandez de la <em>« Tap water »</em> au resto.</li>
+                            <li><strong>Toilettes propres :</strong> Bryant Park, Grand Central, Macy's, Chelsea Market.</li>
+                            <li><strong>Hygiène :</strong> Privilégiez les restos avec un grand <strong>« A » bleu</strong> en vitrine.</li>
                         </ul>
                     </div>
 
@@ -876,9 +1039,9 @@
                             <span>❄️🎭</span> Hiver, Broadway & Pièges à touristes
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
-                            <li><strong>Froid de février :</strong> Habillez-vous en « oignon » (couches) : il fait froid dehors avec le vent, mais très chaud dans le métro et les magasins.</li>
-                            <li><strong>Broadway -50% :</strong> Le kiosque rouge <strong>TKTS</strong> à Times Square (à 4 min de votre hôtel) vend des places à prix cassé le jour même.</li>
-                            <li><strong>Times Square :</strong> Ne prenez pas de photo avec les personnages déguisés (ils réclament 10-20 $) et refusez les CD gratuits.</li>
+                            <li><strong>Froid de février :</strong> Habillez-vous en couches (froid dehors, très chaud dedans).</li>
+                            <li><strong>Broadway -50% :</strong> Kiosque rouge <strong>TKTS</strong> à Times Square (à 4 min de l'hôtel).</li>
+                            <li><strong>Times Square :</strong> Évitez les photos avec les personnages déguisés et refusez les CD gratuits.</li>
                         </ul>
                     </div>
                 </div>
@@ -886,8 +1049,8 @@
         </section>
     </main>
 
-    <!-- Mobile Bottom Navigation Bar -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-nyc-navy/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
+    <!-- Floating Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 bg-white/90 dark:bg-[#0d1527]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 rounded-2xl px-2 py-1.5 shadow-2xl shadow-slate-950/25">
         <div class="grid grid-cols-5 gap-1">
             <button data-nav="home" onclick="switchTab('home')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-colors">
                 <span class="text-lg leading-none mb-0.5">🗽</span>
@@ -914,9 +1077,9 @@
 
     <script>
         /* =====================================================================
-           DATA & DEFAULT STATE (Personalized Itinerary: Knicks + NHL, No Nets)
+           DATA & DEFAULT STATE
            ===================================================================== */
-        const STORAGE_KEY = 'comon_nyc_2027_state_v2';
+        const STORAGE_KEY = 'comon_nyc_2027_state_v3';
 
         const DEFAULT_CHECKLIST = [
             { id: 'c1', text: 'Passeport électronique ou biométrique valide', detail: 'Valide pendant toute la durée du séjour', done: false },
@@ -930,23 +1093,24 @@
         ];
 
         const NYC_SPOTS = [
+            // MIDTOWN
             {
                 id: 's1', district: 'Midtown', name: 'Times Square & Broadway',
                 address: 'Times Square, Manhattan, NY 10036',
                 hours: '24h/24 (spectacles Broadway vers 19h–20h)',
                 booking: 'Accès libre (TKTS pour Broadway)',
-                subway: 'À pied : 3 min depuis le Riu Plaza (remontez la W 46th St)',
+                subway: 'À pied : 3 min depuis le Riu Plaza (W 46th St)',
                 desc: 'Néons géants, ambiance électrique et comédies musicales.',
-                tip: 'Montez sur les escaliers rouges (TKTS) pour la meilleure photo panoramique gratuite, surtout de nuit !'
+                tip: 'Montez sur les escaliers rouges (TKTS) pour la meilleure photo panoramique gratuite de nuit !'
             },
             {
                 id: 's2', district: 'Midtown', name: 'Empire State Building',
                 address: '20 W 34th St, New York, NY 10001',
-                hours: '09h00 – 23h00 (jusqu\'à minuit le week-end)',
+                hours: '09h00 – 23h00 (minuit le week-end)',
                 booking: 'Réservation conseillée',
-                subway: 'À pied 16 min ou Métro N/R/W depuis 49 St → 34 St–Herald Sq (Downtown, 8 min)',
+                subway: 'À pied 16 min ou Métro N/R/W depuis 49 St → 34 St–Herald Sq (8 min)',
                 desc: 'Le gratte-ciel Art déco le plus iconique de New York.',
-                tip: 'Allez-y tôt le matin (9h) ou tard le soir (après 21h) pour éviter la foule. Couvrez-vous bien au 86e étage !'
+                tip: 'Allez-y tôt (9h) ou tard (après 21h) pour éviter la foule. Couvrez-vous bien au 86e étage !'
             },
             {
                 id: 's3', district: 'Midtown', name: 'Rockefeller Center (Top of the Rock)',
@@ -955,169 +1119,329 @@
                 booking: 'Réservation conseillée',
                 subway: 'À pied : 10 min depuis l\'hôtel (via W 48th St)',
                 desc: 'Top of the Rock, patinoire mythique et vue sur l\'Empire State.',
-                tip: 'C\'est l\'observatoire offrant la meilleure vue SUR l\'Empire State Building et Central Park à la fois.'
+                tip: 'Meilleure vue SUR l\'Empire State Building et Central Park à la fois.'
             },
             {
                 id: 's4', district: 'Midtown', name: 'SUMMIT One Vanderbilt',
                 address: '45 E 42nd St, New York, NY 10017',
                 hours: '09h00 – 00h00 (fermé certains mardis)',
                 booking: 'Réservation obligatoire',
-                subway: 'À pied 15 min ou Métro 7 / Navette S depuis Times Sq → Grand Central (6 min)',
+                subway: 'À pied 15 min ou Métro 7 / Navette S → Grand Central (6 min)',
                 desc: 'Observatoire immersif aux miroirs spectaculaires.',
-                tip: 'Prenez vos lunettes de soleil (les miroirs éblouissent !) et évitez les jupes à cause du sol miroir.'
+                tip: 'Prenez vos lunettes de soleil (les miroirs éblouissent !).'
             },
             {
                 id: 's5', district: 'Midtown', name: 'Grand Central Terminal & Bryant Park',
                 address: '89 E 42nd St, New York, NY 10017',
                 hours: 'Grand Central : 05h15 – 02h00 • Bryant Park : 07h00 – 22h00',
                 booking: 'Gratuit',
-                subway: 'À pied : 10 min (Bryant Park) à 15 min (Grand Central) ou Bus M42',
+                subway: 'À pied : 10–15 min depuis l\'hôtel ou Bus M42',
                 desc: 'Gare historique au plafond céleste et parc au cœur de Midtown.',
-                tip: 'Testez la "Whispering Gallery" (près de l\'Oyster Bar) : chuchotez dans un coin d\'arche, on vous entend parfaitement en face !'
+                tip: 'Testez la Whispering Gallery (près de l\'Oyster Bar) et profitez des toilettes propres de Bryant Park.'
             },
+            // UPTOWN & HARLEM
             {
                 id: 's6', district: 'Uptown & Harlem', name: 'Central Park',
                 address: 'Central Park South (59th St), New York, NY 10019',
                 hours: '06h00 – 01h00 tous les jours',
                 booking: 'Gratuit',
-                subway: 'À pied 15 min (entrée Sud) ou Métro A/C (Uptown) → 59 St–Columbus Circle (7 min)',
+                subway: 'À pied 15 min ou Métro A/C (Uptown) → 59 St–Columbus Circle (7 min)',
                 desc: 'Le poumon vert de Manhattan au milieu des gratte-ciel.',
-                tip: 'Incontournables à pied : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge et Strawberry Fields.'
+                tip: 'Incontournables : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge et Strawberry Fields.'
             },
             {
                 id: 's7', district: 'Uptown & Harlem', name: 'The Met (Metropolitan Museum)',
                 address: '1000 5th Ave, New York, NY 10028',
-                hours: '10h00 – 17h00 (Ven-Sam jusqu\'à 21h00 • Fermé mercredi)',
+                hours: '10h00 – 17h00 (Ven-Sam 21h00 • Fermé mercredi)',
                 booking: 'Billet conseillé (~30 $)',
-                subway: 'Métro Q (Uptown) depuis Times Sq → 86 St (20 min) puis 10 min de marche',
+                subway: 'Métro Q (Uptown) depuis Times Sq → 86 St (20 min)',
                 desc: 'L\'un des plus grands musées d\'art du monde.',
-                tip: 'Ne manquez pas le Temple de Dendur (aile égyptienne) ! Profitez des nocturnes du vendredi ou samedi soir.'
+                tip: 'Ne manquez pas le Temple de Dendur (aile égyptienne) !'
             },
             {
                 id: 's8', district: 'Uptown & Harlem', name: 'Musée d\'Histoire Naturelle',
                 address: '200 Central Park West, New York, NY 10024',
                 hours: '10h00 – 17h30 tous les jours',
                 booking: 'Réservation conseillée (~30 $)',
-                subway: 'Métro C (Uptown) depuis 42 St–Port Authority → 81 St–Museum (15 min)',
+                subway: 'Métro C (Uptown) depuis 42 St → 81 St–Museum (15 min)',
                 desc: 'Incontournable de l\'Upper West Side (dinosaures, baleine bleue).',
-                tip: 'La station de métro 81 St donne un accès direct sous le musée — super pratique s\'il fait froid ou qu\'il pleut !'
+                tip: 'La station 81 St donne un accès direct sous le musée (pratique en hiver).'
             },
             {
                 id: 's9', district: 'Uptown & Harlem', name: 'Messe Gospel à Harlem',
                 address: '132 W 138th St (Abyssinian) / 125th St, Harlem, NY 10030',
                 hours: 'Dimanche matin (messes à 08h00, 09h30 ou 11h00)',
-                booking: 'Gratuit (offrande de 5-10 $ appréciée)',
-                subway: 'Métro A/C (Uptown) depuis 42 St–Port Authority → 125 St ou 135 St (22 min)',
-                desc: 'Expérience authentique et vibrante, idéale le dimanche matin.',
-                tip: 'Tenue correcte exigée (pas de tenue de sport) et arrivez 30 min avant. Enchaînez avec un brunch Soul Food chez Sylvia\'s !'
+                booking: 'Gratuit (offrande 5–10 $ appréciée)',
+                subway: 'Métro A/C (Uptown) depuis 42 St → 125 St ou 135 St (22 min)',
+                desc: 'Expérience authentique et vibrante le dimanche matin.',
+                tip: 'Tenue correcte exigée et arrivez 30 min avant. Enchaînez avec un brunch chez Sylvia\'s !'
             },
+            // DOWNTOWN
             {
                 id: 's10', district: 'Downtown', name: 'Statue de la Liberté & Ferry Staten Island',
                 address: 'Whitehall Terminal, 4 South St, New York, NY 10004',
-                hours: 'Ferry Staten Island : 24h/24 (toutes les 30 min) • Statue : 09h00 – 16h00',
-                booking: 'Ferry gratuit / Statue : réserver sur statuecitycruises.com',
+                hours: 'Ferry : 24h/24 (toutes les 30 min) • Statue : 09h–16h',
+                booking: 'Ferry gratuit / Statue sur statuecitycruises.com',
                 subway: 'Métro 1 (Downtown) depuis 50 St → South Ferry (24 min)',
                 desc: 'Symbole américain (ou vue gratuite via le Ferry de Staten Island).',
-                tip: 'Pour le Ferry gratuit : placez-vous sur le pont extérieur DROIT à l\'aller (et GAUCHE au retour) pour les plus belles photos !'
+                tip: 'Sur le ferry gratuit : pont extérieur DROIT à l\'aller (GAUCHE au retour) pour la photo !'
             },
             {
                 id: 's11', district: 'Downtown', name: 'Wall Street & Financial District',
                 address: '11 Wall St & Bowling Green (Charging Bull), NY 10005',
-                hours: '24h/24 (quartier animé en semaine 08h–18h)',
+                hours: '24h/24 (animé en semaine 08h–18h)',
                 booking: 'Gratuit',
                 subway: 'Métro 2/3 (Downtown) depuis Times Sq → Wall St (20 min)',
                 desc: 'Bourse de New York (NYSE), Federal Hall et Charging Bull.',
-                tip: 'Passez voir le taureau (Charging Bull) tôt le matin (avant 9h30) pour éviter 30 minutes de queue photo.'
+                tip: 'Passez voir le taureau avant 9h30 pour éviter la file photo.'
             },
             {
                 id: 's12', district: 'Downtown', name: 'Ground Zero (9/11 Memorial & Museum)',
                 address: '180 Greenwich St, New York, NY 10007',
-                hours: 'Mémorial : 08h00 – 20h00 • Musée : 09h00 – 19h00 (fermé mardi)',
-                booking: 'Mémorial gratuit • Musée : réservation conseillée',
-                subway: 'Métro E (Downtown) depuis 42 St–Port Authority → World Trade Center (16 min)',
-                desc: 'Lieu de mémoire poignant, bassins et Oculus (architecture spectaculaire).',
-                tip: 'Entrez dans l\'Oculus juste à côté : cette gare/centre commercial blanc en forme d\'oiseau est incroyable à photographier.'
+                hours: 'Mémorial : 08h–20h • Musée : 09h–19h (fermé mardi)',
+                booking: 'Mémorial gratuit • Musée sur réservation',
+                subway: 'Métro E (Downtown) depuis 42 St → World Trade Center (16 min)',
+                desc: 'Lieu de mémoire poignant, bassins et Oculus.',
+                tip: 'Entrez dans l\'Oculus juste à côté : architecture blanche spectaculaire.'
             },
             {
                 id: 's13', district: 'Downtown', name: 'Chinatown, Little Italy & SoHo',
                 address: 'Mulberry St (Little Italy) / Greene St (SoHo), NY 10013',
-                hours: 'Boutiques SoHo : 10h00 – 20h00 • Restos : jusqu\'à 23h00',
+                hours: 'Boutiques SoHo : 10h–20h • Restos : jusqu\'à 23h',
                 booking: 'Accès libre',
                 subway: 'Métro N/R/W (Downtown) depuis 49 St → Canal St ou Prince St (15 min)',
-                desc: 'Quartiers typiques, architecture en fonte (Cast Iron) et bonnes tables.',
-                tip: 'À Chinatown, beaucoup de petits restos de dumplings n\'acceptent que du cash. À SoHo, levez les yeux sur les façades de Greene St !'
+                desc: 'Quartiers typiques, façades Cast Iron et bonnes tables.',
+                tip: 'Gardez un peu de cash pour les dumplings à Chinatown. Levez les yeux sur Greene St à SoHo !'
             },
+            // WEST SIDE
             {
                 id: 's14', district: 'West Side', name: 'Hudson Yards, Edge & The Vessel',
                 address: '30 Hudson Yards, New York, NY 10001',
-                hours: 'Edge : 09h00 – 22h00 • Centre commercial : 10h00 – 20h00',
+                hours: 'Edge : 09h–22h • Mall : 10h–20h',
                 booking: 'Réservation conseillée pour Edge',
-                subway: 'À pied 18 min ou Métro 7 (Downtown/Hudson Yards) depuis Times Sq → 34 St–Hudson Yards (10 min)',
+                subway: 'Métro 7 depuis Times Sq → 34 St–Hudson Yards (1 arrêt, 10 min)',
                 desc: 'Architecture futuriste et observatoire à ciel ouvert vertigineux.',
-                tip: 'Couplez Hudson Yards + Edge le matin, puis descendez directement sur la High Line juste au pied du Vessel !'
+                tip: 'Couplez Edge le matin puis descendez directement sur la High Line au pied du Vessel.'
             },
             {
                 id: 's15', district: 'West Side', name: 'High Line',
                 address: 'Entrée Nord : W 34th St & 12th Ave (jusqu\'à Gansevoort St)',
-                hours: '07h00 – 19h00 en hiver (décembre à mars)',
+                hours: '07h00 – 19h00 en hiver',
                 booking: 'Gratuit',
-                subway: 'Métro 7 → 34 St–Hudson Yards (départ au Nord, marche vers le Sud)',
+                subway: 'Métro 7 → 34 St–Hudson Yards (marche vers le Sud)',
                 desc: 'Promenade urbaine suspendue sur une ancienne voie ferrée.',
-                tip: 'Faites-la du Nord (Hudson Yards) vers le Sud (Chelsea Market) : vous avez l\'Empire State et la vue sur le Meatpacking devant vous.'
+                tip: 'Faites-la du Nord (Hudson Yards) vers le Sud (Chelsea Market).'
             },
             {
                 id: 's16', district: 'West Side', name: 'Chelsea Market & Little Island',
                 address: '75 9th Ave, New York, NY 10011 (Little Island : Pier 55)',
-                hours: 'Chelsea Market : 07h00 – 22h00 • Little Island : 06h00 – 21h00',
+                hours: 'Chelsea Market : 07h–22h • Little Island : 06h–21h',
                 booking: 'Gratuit',
-                subway: 'Métro A/C/E (Downtown) depuis 42 St–Port Authority → 14 St (12 min)',
+                subway: 'Métro A/C/E (Downtown) depuis 42 St → 14 St (12 min)',
                 desc: 'Halle gastronomique branchée et parc flottant sur l\'Hudson.',
-                tip: 'Meilleur spot déjeuner au chaud en hiver : goûtez les tacos chez Los Tacos No. 1 ou un lobster roll à l\'intérieur !'
+                tip: 'Super spot déjeuner au chaud en hiver : Los Tacos No. 1 ou lobster roll !'
             },
+            // BROOKLYN
             {
                 id: 's17', district: 'Brooklyn', name: 'Brooklyn Bridge (à pied)',
-                address: 'Entrée Brooklyn : Cadman Plaza / Entrée Manhattan : City Hall Park',
+                address: 'Entrée Brooklyn : Cadman Plaza / Manhattan : City Hall Park',
                 hours: '24h/24',
                 booking: 'Gratuit',
-                subway: 'Métro A/C (Brooklyn) depuis 42 St–Port Authority → High St (22 min)',
+                subway: 'Métro A/C (Brooklyn) depuis 42 St → High St (22 min)',
                 desc: 'Traversée mythique avec vue imprenable sur Manhattan.',
-                tip: 'Traversez-le DE BROOKLYN VERS MANHATTAN en fin d\'après-midi : vous aurez la skyline illuminée face à vous tout du long !'
+                tip: 'Traversez DE BROOKLYN VERS MANHATTAN en fin d\'après-midi pour la skyline illuminée face à vous !'
             },
             {
                 id: 's18', district: 'Brooklyn', name: 'DUMBO & Brooklyn Bridge Park',
                 address: 'Washington St & Water St, Brooklyn, NY 11201',
                 hours: 'Parc : 06h00 – 01h00',
                 booking: 'Gratuit',
-                subway: 'Métro F → York St ou Métro A/C → High St (22 min depuis l\'hôtel)',
-                desc: 'Spot photo célèbre du Manhattan Bridge et panoramas sur la skyline.',
-                tip: 'Photo culte à l\'angle Washington St & Water St, puis réchauffez-vous dans le food court Time Out Market (rooftop gratuit au 5e étage !).'
+                subway: 'Métro F → York St ou Métro A/C → High St (22 min)',
+                desc: 'Spot photo célèbre du Manhattan Bridge et panoramas skyline.',
+                tip: 'Photo culte à Washington St & Water St, puis rooftop gratuit au 5e étage du Time Out Market !'
             },
+            // SHOPPING
             {
                 id: 's19', district: 'Shopping', name: 'Macy\'s (Herald Square)',
                 address: '151 W 34th St, New York, NY 10001',
-                hours: '10h00 – 21h00 (Dimanche 11h00 – 20h00)',
+                hours: '10h00 – 21h00 (Dimanche 11h–20h)',
                 booking: 'Accès libre',
-                subway: 'À pied 14 min ou Métro N/R/W depuis 49 St → 34 St–Herald Sq (8 min)',
-                desc: 'Le plus célèbre grand magasin de New York (avec escalators en bois !).',
-                tip: 'Allez au Visitor Center (Mezzanine) avec votre passeport : vous aurez souvent un Visitor Savings Pass (-10% sur de nombreux articles).'
+                subway: 'À pied 14 min ou Métro N/R/W → 34 St–Herald Sq (8 min)',
+                desc: 'Le plus célèbre grand magasin de New York (escalators en bois !).',
+                tip: 'Passez au Visitor Center (Mezzanine) avec votre passeport pour demander le pass -10%.'
             },
             {
                 id: 's20', district: 'Shopping', name: 'NBA Store & Fifth Avenue',
                 address: '545 5th Ave, New York, NY 10017',
-                hours: '10h00 – 20h00 (Ven-Sam jusqu\'à 21h00)',
+                hours: '10h00 – 20h00 (Ven-Sam 21h)',
                 booking: 'Accès libre',
-                subway: 'À pied : 11 min depuis l\'hôtel (le long de la W 45th St)',
+                subway: 'À pied : 11 min depuis l\'hôtel (W 45th St)',
                 desc: 'Maillots Knicks/NBA et boutiques mythiques de la 5e Avenue.',
-                tip: 'Rappel shopping : tout maillot, vêtement ou paire de sneakers à moins de 110 $ est 100% exonéré de la taxe NY (8,875%) !'
+                tip: 'Tout vêtement/sneakers < 110 $ est exonéré de la taxe NY (8,875%) !'
             },
             {
                 id: 's21', district: 'Shopping', name: 'Madison Square Garden (Knicks & Rangers)',
                 address: '4 Pennsylvania Plaza (7th Ave & W 32nd St), NY 10001',
-                hours: 'Ouverture des portes 1h avant le coup d\'envoi',
+                hours: 'Portes 1h avant le match',
                 booking: 'Billets inclus / option',
-                subway: 'À pied 15 min ou Métro A/C/E (Downtown) depuis 42 St → 34 St–Penn Station (1 arrêt, 6 min)',
-                desc: 'La salle la plus mythique du monde : Rangers le 26/02 (19h) et Knicks le 27/02 (20h30).',
-                tip: 'Prenez le métro A/C/E (1 seul arrêt) s\'il fait très froid, la sortie donne littéralement sous le Madison Square Garden !'
+                subway: 'À pied 15 min ou Métro A/C/E → 34 St–Penn Station (1 arrêt)',
+                desc: 'La salle mythique : Rangers le 26/02 (19h) et Knicks le 27/02 (20h30).',
+                tip: 'Métro A/C/E (1 seul arrêt) : la sortie donne littéralement sous le MSG !'
+            },
+            // BONNES AFFAIRES & OUTLETS
+            {
+                id: 'b1', district: 'Bonnes Affaires', name: 'Triangle d\'Or : T.J. Maxx, Marshalls & Burlington',
+                address: '620 6th Ave, New York, NY 10011',
+                hours: '09h00 – 21h30 (Burlington jusqu\'à 22h30)',
+                booking: 'Déstockage -40% à -60%',
+                subway: 'Métro F/M → 14 St ou A/C/E → 14 St (10 min)',
+                desc: '3 géants du déstockage de grandes marques US dans le MÊME immeuble.',
+                tip: 'Idéal après Chelsea Market (8 min à pied). Valises pas chères chez Burlington !'
+            },
+            {
+                id: 'b2', district: 'Bonnes Affaires', name: 'Century 21 NYC',
+                address: '22 Cortlandt St, New York, NY 10007',
+                hours: 'Lun–Sam 09h–21h • Dim 11h–21h',
+                booking: 'Déstockage jusqu\'à -65%',
+                subway: 'Métro E → World Trade Center (16 min)',
+                desc: 'Le temple historique du déstockage de créateurs face à Ground Zero.',
+                tip: 'À coupler le jeudi 25 fév (midi) juste après le 9/11 Memorial !'
+            },
+            {
+                id: 'b3', district: 'Bonnes Affaires', name: 'Nordstrom Rack (Herald Square)',
+                address: '865 6th Ave, New York, NY 10001',
+                hours: 'Lun–Sam 10h–21h • Dim 11h–19h',
+                booking: 'Déstockage haut de gamme',
+                subway: 'À pied 13 min ou Métro N/R/W → 34 St–Herald Sq',
+                desc: 'Imbattable sur chaussures, manteaux et marques US (Nike, North Face, Ralph Lauren).',
+                tip: 'À 2 min de Macy\'s et 5 min du Madison Square Garden.'
+            },
+            {
+                id: 'b4', district: 'Bonnes Affaires', name: 'Empire Outlets (Staten Island)',
+                address: '55 Richmond Ter, Staten Island, NY 10301',
+                hours: 'Lun–Mer & Sam 10h–20h • Jeu–Ven 10h–18h',
+                booking: 'Vrai centre Outlet',
+                subway: 'Métro 1 → South Ferry puis Ferry Gratuit Staten Island',
+                desc: 'Nike Factory Store, Levi\'s Outlet, Columbia, Gap à la sortie du ferry gratuit !',
+                tip: 'Profitez-en le jeudi 25 fév matin avant de reprendre le ferry retour.'
+            },
+            {
+                id: 'b5', district: 'Bonnes Affaires', name: '260 Sample Sale (Ventes Privées)',
+                address: '260 5th Ave, New York, NY 10001',
+                hours: 'Variable selon les ventes hebdomadaires',
+                booking: 'Ventes privées -60% à -80%',
+                subway: 'Métro N/R/W → 28 St (12 min)',
+                desc: 'Ventes privées éphémères de grandes marques et streetwear.',
+                tip: 'Vérifiez le calendrier sur 260samplesale.com juste avant le départ !'
+            },
+            {
+                id: 'b6', district: 'Bonnes Affaires', name: 'L Train Vintage (East Village)',
+                address: '204 1st Ave, New York, NY 10009',
+                hours: '12h–19h (Ven–Sam 20h)',
+                booking: 'Friperie culte',
+                subway: 'Métro L → 1st Ave (20 min)',
+                desc: 'Vestes Carhartt, Levi\'s vintage, sweats universitaires US et maillots NBA rétro.',
+                tip: 'Meilleur rapport qualité-prix friperie de Manhattan.'
+            },
+            {
+                id: 'b7', district: 'Bonnes Affaires', name: 'Woodbury Common Premium Outlets',
+                address: '498 Red Apple Ct, Central Valley, NY 10917',
+                hours: 'Lun–Jeu 10h–20h • Ven–Dim 10h–21h',
+                booking: 'Bus direct depuis Port Authority',
+                subway: 'Navettes Coach USA à Port Authority (3 min à pied de l\'hôtel !)',
+                desc: '250 boutiques outlets à 1h de Manhattan (Nike, Ralph Lauren, Timberland, Gucci...).',
+                tip: 'Option demi-journée le lundi 1er mars si le shopping est votre priorité.'
+            },
+            // FOOD & ROOFTOPS
+            {
+                id: 'f1', district: 'Food & Rooftops', name: 'Shake Shack (Theater District)',
+                address: '691 8th Ave, New York, NY 10036',
+                hours: '10h30 – 00h00 tous les jours',
+                booking: 'Sans réservation (~15 $)',
+                subway: 'À pied : 3 min du Riu Plaza !',
+                desc: 'Le burger iconique de New York (ShackBurger + frites crinkle + milkshake).',
+                tip: 'Juste au coin de votre hôtel, parfait le premier soir ou en retour de match.'
+            },
+            {
+                id: 'f2', district: 'Food & Rooftops', name: '7th Street Burger',
+                address: '91 E 7th St (ou 420 6th Ave), New York, NY',
+                hours: '12h00 – 00h00 (Ven–Sam 02h00)',
+                booking: 'Sans réservation (~10 $)',
+                subway: 'Métro R/W → 8 St ou A/C/E → W 4th St',
+                desc: 'L\'un des meilleurs smash burgers de NYC, simple, croustillant et pas cher.',
+                tip: 'Commandez un Double Cheeseburger + Loaded Fries, service ultra-rapide.'
+            },
+            {
+                id: 'f3', district: 'Food & Rooftops', name: 'Joe\'s Pizza (Broadway / Greenwich)',
+                address: '1435 Broadway (Times Sq) ou 7 Carmine St',
+                hours: '10h00 – 03h00',
+                booking: 'Part à ~4–5 $',
+                subway: 'À pied : 6 min depuis l\'hôtel (Broadway)',
+                desc: 'La légendaire New York Slice fine et croustillante (celle de Spider-Man !).',
+                tip: 'Prenez une part Cheese ou Pepperoni et mangez-la pliée en deux comme un local.'
+            },
+            {
+                id: 'f4', district: 'Food & Rooftops', name: 'Katz\'s Delicatessen',
+                address: '205 E Houston St, New York, NY 10002',
+                hours: '08h00 – 22h45 (24h/24 le week-end)',
+                booking: 'Institution (~28 $)',
+                subway: 'Métro F → 2nd Ave (22 min)',
+                desc: 'Le mythique sandwich au pastrami chaud fumé (énorme, facile à partager à deux).',
+                tip: 'NE PERDEZ JAMAIS le ticket papier remis à l\'entrée ! Laissez 1–2 $ au découpeur pour goûter.'
+            },
+            {
+                id: 'f5', district: 'Food & Rooftops', name: 'Los Tacos No. 1 (Times Sq / Chelsea)',
+                address: '229 W 43rd St (Times Sq) ou Chelsea Market',
+                hours: '11h00 – 22h00',
+                booking: 'Rapide (~12–15 $)',
+                subway: 'À pied : 5 min depuis le Riu Plaza !',
+                desc: 'Les meilleurs tacos de Manhattan, tortillas faites minute devant vous.',
+                tip: 'Prenez Adobada (porc mariné) ou Carne Asada « con todo ».'
+            },
+            {
+                id: 'f6', district: 'Food & Rooftops', name: 'Sylvia\'s Restaurant (Harlem Soul Food)',
+                address: '328 Malcolm X Blvd, New York, NY 10027',
+                hours: '11h00 – 21h00 (Dimanche brunch Gospel !)',
+                booking: 'Réservation conseillée le dimanche',
+                subway: 'Métro 2/3 → 125 St (20 min)',
+                desc: 'La reine de la Soul Food à Harlem (Chicken & Waffles, mac & cheese).',
+                tip: 'Parfait le dimanche 28 fév juste après votre messe Gospel !'
+            },
+            {
+                id: 'f7', district: 'Food & Rooftops', name: 'Hell\'s Kitchen (9th Avenue)',
+                address: '9th Ave entre W 44th St & W 52nd St, NY 10036',
+                hours: 'Restos ouverts midi et soir',
+                booking: 'Quartier gourmand',
+                subway: 'À pied : 4 min de votre hôtel !',
+                desc: 'Des dizaines de restos authentiques et abordables juste derrière Times Square.',
+                tip: 'Évitez les chaînes attrape-touristes de Times Square : traversez juste jusqu\'à la 9e Avenue.'
+            },
+            {
+                id: 'f8', district: 'Food & Rooftops', name: '230 Fifth Rooftop Bar (Igloos d\'hiver)',
+                address: '230 5th Ave, New York, NY 10001',
+                hours: '14h00 – 01h00',
+                booking: 'Accès libre (consommation)',
+                subway: 'Métro N/R/W → 28 St (12 min)',
+                desc: 'Le rooftop le plus célèbre en hiver : igloos chauffés et vue directe sur l\'Empire State !',
+                tip: 'Ils prêtent même des peignoirs rouges bien chauds si vous sortez faire une photo.'
+            },
+            {
+                id: 'f9', district: 'Food & Rooftops', name: 'The Press Lounge (Rooftop Chauffé)',
+                address: '653 11th Ave, New York, NY 10036',
+                hours: '17h00 – 00h00',
+                booking: 'Tenue correcte conseillée',
+                subway: 'À pied : 12 min de votre hôtel',
+                desc: 'Vue panoramique à 360° sur la skyline et l\'Hudson, espace intérieur vitré chauffé.',
+                tip: 'Incroyable au coucher du soleil ou pour un dernier verre chic près de l\'hôtel.'
+            },
+            {
+                id: 'f10', district: 'Food & Rooftops', name: 'Stout NYC / Mustang Harry\'s (Avant-Match MSG)',
+                address: '133 W 33rd St / 352 7th Ave, New York, NY 10001',
+                hours: '11h30 – 01h00',
+                booking: 'Arrivez 2h avant le match',
+                subway: 'À 2 min à pied du Madison Square Garden',
+                desc: 'Les deux sports bars emblématiques des fans des Knicks et des Rangers.',
+                tip: 'Ambiance électrique garantie avant Rangers (26/02) et Knicks (27/02) !'
             }
         ];
 
@@ -1130,11 +1454,11 @@
                 lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'C', color: 'bg-blue-600' }, { code: 'E', color: 'bg-blue-600' }],
                 direction: 'Downtown (Sud) • 1 seul arrêt',
                 endStation: '34 St–Penn Station',
-                busAlt: 'À pied par la 8th Ave (tout droit, 15 min) ou Bus M20 Southbound.',
+                busAlt: 'À pied par la 8th Ave (15 min) ou Bus M20 Southbound.',
                 tip: 'Sortez directement dans Penn Station pour arriver au sec sous le MSG.'
             },
             {
-                id: 'ferry', name: '⛴️ Ferry Gratuit Staten Island (Statue Liberté)',
+                id: 'ferry', name: '⛴️ Ferry Gratuit Staten Island & Empire Outlets',
                 address: '4 South St, New York, NY 10004',
                 duration: '24 min en métro direct',
                 startStation: '50 St (5 min) ou Times Sq–42 St (5 min)',
@@ -1142,7 +1466,51 @@
                 direction: 'Downtown (South Ferry)',
                 endStation: 'South Ferry (Terminus)',
                 busAlt: 'Métro R/W depuis 49 St → Whitehall St (direct aussi, 25 min).',
-                tip: 'À la sortie de South Ferry, le terminal du ferry orange est juste en face.'
+                tip: 'Le terminal du ferry orange est juste en face de la sortie.'
+            },
+            {
+                id: 'triangle', name: '🛍️ Triangle d\'Or Outlets (T.J. Maxx, Marshalls, Burlington)',
+                address: '620 6th Ave, New York, NY 10011',
+                duration: '10 min en métro direct',
+                startStation: '42 St–Port Authority (3 min de l\'hôtel)',
+                lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'C', color: 'bg-blue-600' }, { code: 'E', color: 'bg-blue-600' }],
+                direction: 'Downtown (Sud)',
+                endStation: '14 St (puis 4 min à pied vers la 6th Ave)',
+                busAlt: 'Ou Métro F/M depuis Bryant Park → 14 St (6th Ave).',
+                tip: 'Les 3 magasins sont dans le même bâtiment au 620 6th Ave !'
+            },
+            {
+                id: 'woodbury', name: '🚌 Navettes Woodbury Common Outlets',
+                address: 'Port Authority Bus Terminal, 625 8th Ave, NY 10018',
+                duration: '3 min à pied + 1h de bus direct',
+                startStation: 'Départ à pied du Riu Plaza',
+                lines: [{ code: 'BUS', color: 'bg-emerald-600' }],
+                direction: 'Coach USA / ShortLine (Port Authority)',
+                endStation: 'Woodbury Common Premium Outlets',
+                busAlt: 'Réservez votre billet A/R la veille en ligne.',
+                tip: 'Emportez une petite valise cabine vide pour ramener vos achats sans porter 10 sacs !'
+            },
+            {
+                id: 'rooftop230', name: '🍸 230 Fifth Rooftop (Igloos d\'hiver)',
+                address: '230 5th Ave, New York, NY 10001',
+                duration: '12 min en métro direct',
+                startStation: '49 St (4 min de l\'hôtel)',
+                lines: [{ code: 'R', color: 'bg-amber-500 text-slate-950' }, { code: 'W', color: 'bg-amber-500 text-slate-950' }],
+                direction: 'Downtown (Sud)',
+                endStation: '28 St (puis 3 min vers la 5th Ave)',
+                busAlt: 'À pied en 22 min en passant devant l\'Empire State Building.',
+                tip: 'Vue incroyable sur l\'Empire State illuminé dès la tombée de la nuit.'
+            },
+            {
+                id: 'katz', name: '🥪 Katz\'s Delicatessen (Pastrami)',
+                address: '205 E Houston St, New York, NY 10002',
+                duration: '22 min en métro direct',
+                startStation: '42 St–Bryant Park (8 min de l\'hôtel)',
+                lines: [{ code: 'F', color: 'bg-orange-500' }],
+                direction: 'Downtown / Brooklyn',
+                endStation: '2nd Ave (sortie Houston St)',
+                busAlt: 'Ou Métro R/W → Prince St puis 12 min à pied via SoHo.',
+                tip: 'Un sandwich suffit souvent pour deux gros appétits !'
             },
             {
                 id: 'dumbo', name: '🌉 Brooklyn Bridge & DUMBO',
@@ -1152,11 +1520,11 @@
                 lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'C', color: 'bg-blue-600' }],
                 direction: 'Downtown / Brooklyn',
                 endStation: 'High St–Brooklyn Bridge',
-                busAlt: 'Pour traverser à pied depuis Brooklyn vers Manhattan, descendez à High St.',
-                tip: 'Idéal vers 16h30 : photos à DUMBO puis retour à pied sur le pont au coucher du soleil !'
+                busAlt: 'Descendez à High St pour traverser le pont vers Manhattan.',
+                tip: 'Idéal vers 16h30 : photos à DUMBO puis retour sur le pont au coucher du soleil.'
             },
             {
-                id: 'wtc', name: '🕊️ Ground Zero (9/11), Oculus & Wall Street',
+                id: 'wtc', name: '🕊️ Ground Zero (9/11), Oculus & Century 21',
                 address: '180 Greenwich St, New York, NY 10007',
                 duration: '16 min en métro direct',
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
@@ -1164,7 +1532,7 @@
                 direction: 'Downtown (World Trade Center)',
                 endStation: 'World Trade Center (Terminus)',
                 busAlt: 'Ligne 2 ou 3 depuis Times Sq → Fulton St ou Wall St.',
-                tip: 'La ligne E vous dépose directement à l\'intérieur de l\'Oculus (spectaculaire).'
+                tip: 'La ligne E vous dépose directement à l\'intérieur de l\'Oculus.'
             },
             {
                 id: 'hudson', name: '🌆 Hudson Yards, Edge & High Line',
@@ -1174,7 +1542,7 @@
                 lines: [{ code: '7', color: 'bg-purple-600' }],
                 direction: 'Downtown / 34 St–Hudson Yards',
                 endStation: '34 St–Hudson Yards (Terminus)',
-                busAlt: 'Bus M42 (Westbound sur la 42e rue) puis descente à pied.',
+                busAlt: 'Bus M42 (Westbound sur la 42e rue).',
                 tip: 'Un seul arrêt sur la ligne 7 ! Vous sortez pile face au Vessel et à Edge.'
             },
             {
@@ -1185,7 +1553,7 @@
                 lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'C', color: 'bg-blue-600' }, { code: 'E', color: 'bg-blue-600' }],
                 direction: 'Downtown (Sud)',
                 endStation: '14 St (8th Ave)',
-                busAlt: 'Bus M11 Southbound sur la 9th Ave (vous dépose devant la porte).',
+                busAlt: 'Bus M11 Southbound sur la 9th Ave.',
                 tip: 'Marchez 3 min vers l\'Ouest (9th Ave) pour entrer au chaud dans Chelsea Market.'
             },
             {
@@ -1196,7 +1564,7 @@
                 lines: [{ code: 'R', color: 'bg-amber-500 text-slate-950' }, { code: 'W', color: 'bg-amber-500 text-slate-950' }],
                 direction: 'Downtown (Sud)',
                 endStation: 'Prince St (SoHo) ou Canal St (Chinatown)',
-                busAlt: 'Ligne C/E depuis 42 St → Spring St (Ouest de SoHo).',
+                busAlt: 'Ligne C/E depuis 42 St → Spring St.',
                 tip: 'Descendez à Prince St pour commencer par le cœur shopping de SoHo.'
             },
             {
@@ -1206,73 +1574,92 @@
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
                 lines: [{ code: 'C', color: 'bg-blue-600' }],
                 direction: 'Uptown (Nord)',
-                endStation: '59 St (Sud du parc) ou 81 St–Museum (Musée)',
-                busAlt: 'Bus M10 Northbound sur la 8th Ave (vue sympa en longeant le parc).',
-                tip: 'Prenez bien le C (Local) pour descendre à 81 St, car le A (Express) ne s\'y arrête pas !'
+                endStation: '59 St (Parc) ou 81 St–Museum (Musée)',
+                busAlt: 'Bus M10 Northbound sur la 8th Ave.',
+                tip: 'Prenez bien le C (Local) pour 81 St, car le A (Express) ne s\'y arrête pas !'
             },
             {
-                id: 'met', name: '🏛️ The Met (Metropolitan Museum)',
-                address: '1000 5th Ave, New York, NY 10028',
-                duration: '25 min (Métro + marche)',
-                startStation: 'Times Sq–42 St (5 min de l\'hôtel)',
-                lines: [{ code: 'Q', color: 'bg-amber-500 text-slate-950' }],
-                direction: 'Uptown (96 St)',
-                endStation: '86 St (2nd Ave) puis 10 min à pied vers l\'Ouest',
-                busAlt: 'Bus M1/M2/M3/M4 sur Madison Ave (vous dépose juste au pied du Met !).',
-                tip: 'Le bus sur Madison Ave ou le métro Q sont les deux options les plus simples.'
-            },
-            {
-                id: 'harlem', name: '🎶 Harlem (Messe Gospel & 125th St)',
+                id: 'harlem', name: '🎶 Harlem (Messe Gospel & Sylvia\'s)',
                 address: '125th St & Frederick Douglass Blvd, NY 10027',
                 duration: '20 min en métro express direct',
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
                 lines: [{ code: 'A', color: 'bg-blue-600' }],
                 direction: 'Uptown (Nord — Express)',
-                endStation: '125 St (seulement 2 arrêts depuis 42 St !)',
-                busAlt: 'Ligne C (Local) si vous allez plus haut vers 135 St.',
-                tip: 'La ligne A est Express : de 59 St elle file directement à 125 St en quelques minutes !'
-            },
-            {
-                id: 'summit', name: '✨ SUMMIT One Vanderbilt & Grand Central',
-                address: '45 E 42nd St, New York, NY 10017',
-                duration: '6 min en métro ou 15 min à pied',
-                startStation: 'Times Sq–42 St (5 min de l\'hôtel)',
-                lines: [{ code: 'S', color: 'bg-slate-600' }, { code: '7', color: 'bg-purple-600' }],
-                direction: 'Grand Central (Est)',
-                endStation: 'Grand Central–42 St (1 seul arrêt)',
-                busAlt: 'Bus M42 (Eastbound sur la 42e rue) ou marche rapide par Bryant Park.',
-                tip: 'La navette S (Shuttle) fait des allers-retours non-stop entre Times Sq et Grand Central.'
+                endStation: '125 St (2 arrêts seulement !)',
+                busAlt: 'Ligne C (Local) pour 135 St.',
+                tip: 'La ligne A est Express : de 59 St elle file directement à 125 St !'
             }
         ];
 
         const TRIP_DAYS = [
-            { id: '2027-02-24', short: 'Mer 24', label: 'Mercredi 24 Février', theme: 'Arrivée & Premiers pas à Midtown', zoneLabel: 'Midtown', zones: ['Midtown', 'Shopping'], nearZones: ['West Side'] },
-            { id: '2027-02-25', short: 'Jeu 25', label: 'Jeudi 25 Février', theme: 'Downtown, Statue de la Liberté & Brooklyn', zoneLabel: 'Downtown & Brooklyn', zones: ['Downtown', 'Brooklyn'], nearZones: [] },
-            { id: '2027-02-26', short: 'Ven 26', label: 'Vendredi 26 Février', theme: 'West Side, High Line & Soirée NHL au MSG', zoneLabel: 'West Side & Midtown', zones: ['West Side', 'Midtown', 'Shopping'], nearZones: ['Downtown'] },
-            { id: '2027-02-27', short: 'Sam 27', label: 'Samedi 27 Février', theme: 'Midtown Iconique & LE Choc Knicks vs 76ers', zoneLabel: 'Midtown', zones: ['Midtown', 'Shopping'], nearZones: ['West Side', 'Uptown & Harlem'] },
-            { id: '2027-02-28', short: 'Dim 28', label: 'Dimanche 28 Février', theme: 'Gospel à Harlem, Central Park & Musées', zoneLabel: 'Uptown & Harlem', zones: ['Uptown & Harlem', 'Midtown'], nearZones: ['West Side'] },
-            { id: '2027-03-01', short: 'Lun 1', label: 'Lundi 1er Mars', theme: 'SoHo, Greenwich Village & Shopping', zoneLabel: 'SoHo, Downtown & Shopping', zones: ['Downtown', 'West Side', 'Shopping'], nearZones: ['Midtown', 'Brooklyn'] },
-            { id: '2027-03-02', short: 'Mar 2', label: 'Mardi 2 Mars', theme: 'Derniers souvenirs & Vol retour', zoneLabel: 'Midtown (près de l\'hôtel)', zones: ['Midtown', 'Shopping'], nearZones: ['West Side'] }
+            { id: '2027-02-24', short: 'Mer 24', label: 'Mercredi 24 Février', theme: 'Arrivée & Premiers pas à Midtown', zoneLabel: 'Midtown', zones: ['Midtown', 'Shopping', 'Food & Rooftops'], nearZones: ['West Side', 'Bonnes Affaires'] },
+            { id: '2027-02-25', short: 'Jeu 25', label: 'Jeudi 25 Février', theme: 'Downtown, Statue, Empire Outlets & Brooklyn', zoneLabel: 'Downtown & Brooklyn', zones: ['Downtown', 'Brooklyn', 'Bonnes Affaires', 'Food & Rooftops'], nearZones: [] },
+            { id: '2027-02-26', short: 'Ven 26', label: 'Vendredi 26 Février', theme: 'West Side, High Line & Soirée NHL au MSG', zoneLabel: 'West Side & Midtown', zones: ['West Side', 'Midtown', 'Shopping', 'Bonnes Affaires', 'Food & Rooftops'], nearZones: ['Downtown'] },
+            { id: '2027-02-27', short: 'Sam 27', label: 'Samedi 27 Février', theme: 'Midtown Iconique & LE Choc Knicks vs 76ers', zoneLabel: 'Midtown', zones: ['Midtown', 'Shopping', 'Food & Rooftops'], nearZones: ['West Side', 'Uptown & Harlem', 'Bonnes Affaires'] },
+            { id: '2027-02-28', short: 'Dim 28', label: 'Dimanche 28 Février', theme: 'Gospel à Harlem, Central Park & Musées', zoneLabel: 'Uptown & Harlem', zones: ['Uptown & Harlem', 'Midtown', 'Food & Rooftops'], nearZones: ['West Side'] },
+            { id: '2027-03-01', short: 'Lun 1', label: 'Lundi 1er Mars', theme: 'SoHo, Greenwich Village & Bonnes Affaires', zoneLabel: 'SoHo, Downtown & Shopping', zones: ['Downtown', 'West Side', 'Shopping', 'Bonnes Affaires', 'Food & Rooftops'], nearZones: ['Midtown', 'Brooklyn'] },
+            { id: '2027-03-02', short: 'Mar 2', label: 'Mardi 2 Mars', theme: 'Derniers souvenirs & Vol retour', zoneLabel: 'Midtown (près de l\'hôtel)', zones: ['Midtown', 'Shopping', 'Food & Rooftops'], nearZones: ['West Side', 'Bonnes Affaires'] }
         ];
+
+        const SIZE_TABLES = {
+            shoes_m: [
+                { fr: '39', us: '6.5 US', note: '24.5 cm • UK 5.5' },
+                { fr: '40', us: '7 US', note: '25 cm • UK 6' },
+                { fr: '41', us: '8 US', note: '26 cm • UK 7' },
+                { fr: '42', us: '8.5 US', note: '26.5 cm • UK 7.5' },
+                { fr: '42.5', us: '9 US', note: '27 cm • UK 8' },
+                { fr: '43', us: '9.5 US', note: '27.5 cm • UK 8.5' },
+                { fr: '44', us: '10 US', note: '28 cm • UK 9' },
+                { fr: '44.5', us: '10.5 US', note: '28.5 cm • UK 9.5' },
+                { fr: '45', us: '11 US', note: '29 cm • UK 10' },
+                { fr: '46', us: '12 US', note: '30 cm • UK 11' },
+                { fr: '47', us: '13 US', note: '31 cm • UK 12' }
+            ],
+            shoes_w: [
+                { fr: '36', us: '5.5 US', note: '22.5 cm • UK 3.5' },
+                { fr: '37', us: '6.5 US', note: '23.5 cm • UK 4.5' },
+                { fr: '38', us: '7.5 US', note: '24 cm • UK 5.5' },
+                { fr: '39', us: '8 US', note: '24.5 cm • UK 6' },
+                { fr: '40', us: '9 US', note: '25.5 cm • UK 7' },
+                { fr: '41', us: '9.5 US', note: '26 cm • UK 7.5' },
+                { fr: '42', us: '10.5 US', note: '27 cm • UK 8.5' }
+            ],
+            tops: [
+                { fr: 'XS (FR)', us: 'XS (US)', note: 'Coupe US souvent plus ample' },
+                { fr: 'S (FR)', us: 'S ou XS (US)', note: 'Prenez XS si vous aimez ajusté' },
+                { fr: 'M (FR)', us: 'M ou S (US)', note: 'Les marques US taillent grand' },
+                { fr: 'L (FR)', us: 'L ou M (US)', note: 'Carhartt / Nike : souvent 1 taille dessous' },
+                { fr: 'XL (FR)', us: 'XL ou L (US)', note: 'Vérifiez la coupe Relaxed vs Slim' },
+                { fr: 'XXL (FR)', us: 'XXL (US)', note: 'Très large choix dans les Outlets US' }
+            ],
+            jeans: [
+                { fr: '38 (FR)', us: 'W28 / W29', note: 'Tour de taille 71–74 cm' },
+                { fr: '40 (FR)', us: 'W30 / W31', note: 'Tour de taille 76–79 cm' },
+                { fr: '42 (FR)', us: 'W32', note: 'Tour de taille 81 cm (Levi\'s)' },
+                { fr: '44 (FR)', us: 'W34', note: 'Tour de taille 86 cm' },
+                { fr: '46 (FR)', us: 'W36', note: 'Tour de taille 91 cm' },
+                { fr: '48 (FR)', us: 'W38', note: 'Tour de taille 96 cm' }
+            ]
+        };
 
         function getDefaultDayNotes() {
             return {
                 '2027-02-24': [
                     { id: 'd1_1', slot: 'Après-midi', text: 'Installation au Riu Plaza Times Square (check-in & repos)', done: false },
                     { id: 'd1_2', slot: 'Fin d\'aprem', text: 'Balade à pied autour de l\'hôtel : Times Square, Bryant Park & Grand Central', done: false },
-                    { id: 'd1_3', slot: 'Soir', text: 'Dîner tranquille dans Hell\'s Kitchen (à 5 min de l\'hôtel) pour gérer le décalage horaire', done: false }
+                    { id: 'd1_3', slot: 'Soir', text: 'Dîner tranquille dans Hell\'s Kitchen ou Shake Shack (à 3 min de l\'hôtel)', done: false }
                 ],
                 '2027-02-25': [
-                    { id: 'd2_1', slot: 'Matin', text: 'Ferry gratuit de Staten Island (vue Statue de la Liberté) + Wall Street & Charging Bull', done: false },
-                    { id: 'd2_2', slot: 'Midi', text: 'Ground Zero (9/11 Memorial & Museum) + Oculus', done: false },
-                    { id: 'd2_3', slot: 'Après-midi', text: 'Traversée du Brooklyn Bridge à pied vers DUMBO & Brooklyn Bridge Park (coucher de soleil)', done: false },
-                    { id: 'd2_4', slot: 'Soir', text: 'Soirée libre : dîner dans Little Italy / Chinatown (sans le match de Brooklyn)', done: false }
+                    { id: 'd2_1', slot: 'Matin', text: 'Ferry gratuit Staten Island + saut à Empire Outlets + Wall Street & Charging Bull', done: false },
+                    { id: 'd2_2', slot: 'Midi', text: 'Ground Zero (9/11 Memorial), Oculus & Century 21 juste en face', done: false },
+                    { id: 'd2_3', slot: 'Après-midi', text: 'Traversée du Brooklyn Bridge à pied vers DUMBO & Brooklyn Bridge Park', done: false },
+                    { id: 'd2_4', slot: 'Soir', text: 'Soirée libre : dîner dans Little Italy / Chinatown', done: false }
                 ],
                 '2027-02-26': [
                     { id: 'd3_1', slot: 'Matin', text: 'Hudson Yards, The Vessel & observatoire Edge', done: false },
-                    { id: 'd3_2', slot: 'Midi', text: 'Descente par la High Line + déjeuner au chaud au Chelsea Market & Little Island', done: false },
-                    { id: 'd3_3', slot: 'Après-midi', text: 'Shopping chez Macy\'s (Herald Square) puis pause à l\'hôtel avant le match', done: false },
-                    { id: 'd3_4', slot: 'Soir', text: 'Arrivée dès 18h00 au Madison Square Garden pour l\'échauffement NHL', done: false }
+                    { id: 'd3_2', slot: 'Midi', text: 'High Line + déjeuner au chaud au Chelsea Market & Little Island', done: false },
+                    { id: 'd3_3', slot: 'Après-midi', text: 'Triangle d\'Or (T.J. Maxx/Marshalls) ou Macy\'s / Nordstrom Rack puis pause hôtel', done: false },
+                    { id: 'd3_4', slot: 'Soir', text: 'Avant-match chez Stout NYC puis arrivée 18h au MSG pour Rangers NHL', done: false }
                 ],
                 '2027-02-27': [
                     { id: 'd4_1', slot: 'Matin', text: 'Rockefeller Center (Top of the Rock) ou SUMMIT One Vanderbilt', done: false },
@@ -1281,27 +1668,27 @@
                     { id: 'd4_4', slot: 'Soir', text: 'Arrivée 19h30 au MSG pour NY Knicks vs Philadelphia 76ers (Section 200)', done: false }
                 ],
                 '2027-02-28': [
-                    { id: 'd5_1', slot: 'Matin', text: 'Messe Gospel à Harlem + brunch Soul Food', done: false },
+                    { id: 'd5_1', slot: 'Matin', text: 'Messe Gospel à Harlem + brunch Soul Food chez Sylvia\'s', done: false },
                     { id: 'd5_2', slot: 'Midi', text: 'Descente tranquille à travers Central Park (Bethesda Terrace, Bow Bridge)', done: false },
                     { id: 'd5_3', slot: 'Après-midi', text: 'Visite au choix : The Met ou Musée d\'Histoire Naturelle', done: false },
-                    { id: 'd5_4', slot: 'Soir', text: 'Comédie musicale à Broadway (billets TKTS) ou rooftop chauffé à Midtown', done: false }
+                    { id: 'd5_4', slot: 'Soir', text: 'Comédie musicale Broadway (TKTS) ou verre au rooftop chauffé 230 Fifth', done: false }
                 ],
                 '2027-03-01': [
                     { id: 'd6_1', slot: 'Matin', text: 'Balade matinale dans Greenwich Village & Washington Square Park', done: false },
-                    { id: 'd6_2', slot: 'Midi', text: 'Exploration et déjeuner à SoHo (architecture en fonte)', done: false },
-                    { id: 'd6_3', slot: 'Après-midi', text: 'Grande session shopping (vêtements/chaussures < 110 $ exonérés de taxe !)', done: false },
-                    { id: 'd6_4', slot: 'Soir', text: 'Dernier grand dîner new-yorkais (steakhouse ou burger mythique)', done: false }
+                    { id: 'd6_2', slot: 'Midi', text: 'Exploration de SoHo + pastrami chez Katz\'s ou Joe\'s Pizza', done: false },
+                    { id: 'd6_3', slot: 'Après-midi', text: 'Grande session Bonnes Affaires (vêtements/chaussures < 110 $ sans taxe !)', done: false },
+                    { id: 'd6_4', slot: 'Soir', text: 'Dernier grand dîner new-yorkais + rooftop The Press Lounge', done: false }
                 ],
                 '2027-03-02': [
                     { id: 'd7_1', slot: 'Matin', text: 'Check-out et dépôt des valises à la bagagerie du Riu Plaza', done: false },
                     { id: 'd7_2', slot: 'Midi', text: 'Derniers achats souvenirs autour de Times Square / Midtown', done: false },
-                    { id: 'd7_3', slot: 'Après-midi', text: 'Transfert inclus vers l\'aéroport JFK pour le vol retour AF007 (21h30)', done: false }
+                    { id: 'd7_3', slot: 'Après-midi', text: 'Transfert inclus vers JFK pour le vol retour AF007 (21h30)', done: false }
                 ]
             };
         }
 
         let state = {
-            activeTab: 'travel',
+            activeTab: 'home',
             theme: 'dark',
             origin: 'nice',
             checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
@@ -1310,12 +1697,14 @@
             omnyRides: 0,
             activeDistrict: 'Tous',
             visitedSpots: [],
-            tipPct: 18
+            tipPct: 18,
+            expenses: [],
+            myMapsUrl: ''
         };
 
         function loadState() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('comon_nyc_2027_state_v2');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     state = {
@@ -1324,11 +1713,13 @@
                         optionalGames: { ...state.optionalGames, ...(parsed.optionalGames || {}) },
                         dayNotes: parsed.dayNotes || getDefaultDayNotes(),
                         checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
-                        visitedSpots: Array.isArray(parsed.visitedSpots) ? parsed.visitedSpots : []
+                        visitedSpots: Array.isArray(parsed.visitedSpots) ? parsed.visitedSpots : [],
+                        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+                        myMapsUrl: parsed.myMapsUrl || ''
                     };
                 }
             } catch (e) {
-                console.warn('Impossible de charger la sauvegarde locale:', e);
+                console.warn('Chargement sauvegarde locale impossible:', e);
             }
         }
 
@@ -1336,7 +1727,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {
-                console.warn('Impossible de sauvegarder localement:', e);
+                console.warn('Sauvegarde locale impossible:', e);
             }
         }
 
@@ -1378,12 +1769,7 @@
         }
 
         function applyTheme() {
-            const root = document.documentElement;
-            if (state.theme === 'dark') {
-                root.classList.add('dark');
-            } else {
-                root.classList.remove('dark');
-            }
+            document.documentElement.classList.toggle('dark', state.theme === 'dark');
         }
 
         function toggleTheme() {
@@ -1410,7 +1796,7 @@
             document.querySelectorAll('.mob-nav-btn').forEach(btn => {
                 const active = btn.dataset.nav === tabId;
                 btn.className = active
-                    ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold text-amber-600 dark:text-amber-400 bg-amber-500/10 transition-colors'
+                    ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold text-amber-600 dark:text-amber-400 bg-amber-500/15 transition-colors'
                     : 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-colors';
             });
 
@@ -1418,20 +1804,17 @@
         }
 
         /* =====================================================================
-           LIVE COUNTDOWN & DUAL CLOCKS
+           LIVE COUNTDOWN, DUAL CLOCKS & NYC WEATHER (OPEN-METEO)
            ===================================================================== */
         function updateClocksAndCountdown() {
             const now = new Date();
             try {
-                const parisTime = new Intl.DateTimeFormat('fr-FR', {
+                document.getElementById('clock-paris').textContent = new Intl.DateTimeFormat('fr-FR', {
                     timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit'
                 }).format(now);
-                const nycTime = new Intl.DateTimeFormat('fr-FR', {
+                document.getElementById('clock-nyc').textContent = new Intl.DateTimeFormat('fr-FR', {
                     timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit'
                 }).format(now);
-
-                document.getElementById('clock-paris').textContent = parisTime;
-                document.getElementById('clock-nyc').textContent = nycTime;
             } catch (e) {
                 document.getElementById('clock-paris').textContent = now.toTimeString().slice(0, 5);
             }
@@ -1461,6 +1844,45 @@
                 ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
                     document.getElementById(id).textContent = '00';
                 });
+            }
+        }
+
+        async function fetchNYCWeather(manual = false) {
+            const tempEl = document.getElementById('weather-temp');
+            const tempFEl = document.getElementById('weather-temp-f');
+            const descEl = document.getElementById('weather-desc');
+            const iconEl = document.getElementById('weather-icon');
+            const extraEl = document.getElementById('weather-extra');
+            if (!tempEl) return;
+
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.758&longitude=-73.9855&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=America%2FNew_York');
+                if (!res.ok) throw new Error('HTTP error');
+                const data = await res.json();
+                const cur = data.current;
+                const c = Math.round(cur.temperature_2m);
+                const f = Math.round((cur.temperature_2m * 9 / 5) + 32);
+                const feel = Math.round(cur.apparent_temperature);
+                const wind = Math.round(cur.wind_speed_10m);
+                const code = cur.weather_code;
+
+                let icon = '🌤️', label = 'Partiellement nuageux';
+                if (code === 0) { icon = '☀️'; label = 'Ciel dégagé'; }
+                else if (code <= 3) { icon = '⛅'; label = 'Nuageux'; }
+                else if (code <= 48) { icon = '🌫️'; label = 'Brouillard'; }
+                else if (code <= 67) { icon = '🌧️'; label = 'Pluie'; }
+                else if (code <= 77) { icon = '❄️'; label = 'Neige'; }
+                else if (code >= 80) { icon = '⛈️'; label = 'Averses / Orage'; }
+
+                iconEl.textContent = icon;
+                tempEl.textContent = `${c}°C`;
+                tempFEl.textContent = `(${f}°F)`;
+                descEl.textContent = label;
+                extraEl.textContent = `Ressenti ${feel}°C • Vent ${wind} km/h à Times Square.`;
+                if (manual) showToast('Météo de New York actualisée !');
+            } catch (e) {
+                descEl.textContent = 'Mode hors-ligne';
+                extraEl.textContent = 'Fin février à NYC : 0°C à 8°C en moyenne (prévoyez couches chaudes).';
             }
         }
 
@@ -1567,9 +1989,7 @@
 
         function scrollToDay(dayId) {
             const el = document.getElementById(`day-card-${dayId}`);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function getSlotBadgeColor(slot) {
@@ -1584,7 +2004,7 @@
         }
 
         function buildSpotOptionsHtml() {
-            const districts = ['Midtown', 'Uptown & Harlem', 'Downtown', 'West Side', 'Brooklyn', 'Shopping'];
+            const districts = ['Midtown', 'Uptown & Harlem', 'Downtown', 'West Side', 'Brooklyn', 'Shopping', 'Bonnes Affaires', 'Food & Rooftops'];
             let html = `<option value="">📍 Choisir un lieu d'Explorer & Métro...</option>`;
             html += `<option value="__custom__">✏️ Saisie libre (resto, bar, note perso...)</option>`;
             districts.forEach(dist => {
@@ -1612,58 +2032,31 @@
             if (day.zones.includes(spot.district)) {
                 routeMsg = `Trajet optimal : dans votre secteur du jour (${day.zoneLabel}).`;
             } else if (day.nearZones.includes(spot.district)) {
-                routeMsg = `Trajet correct : quartier voisin de ${day.zoneLabel} (~10-15 min).`;
+                routeMsg = `Trajet correct : quartier voisin de ${day.zoneLabel} (~10–15 min).`;
                 level = 'warning';
             } else {
-                routeMsg = `Détour important : ${spot.district} est loin de ${day.zoneLabel} (25-40 min de métro A/R).`;
+                routeMsg = `Détour : ${spot.district} est éloigné de ${day.zoneLabel} (25–40 min A/R).`;
                 level = 'warning';
             }
 
             if (dayId === '2027-02-24' && (slot === 'Matin' || slot === 'Midi')) {
-                timeMsg = `Conflit vol : atterrissage JFK à 12h55 (arrivée à l'hôtel vers 15h30).`;
+                timeMsg = `Conflit vol : atterrissage JFK à 12h55 (arrivée hôtel vers 15h30).`;
                 level = 'conflict';
             } else if (dayId === '2027-03-02' && slot === 'Soir') {
-                timeMsg = `Conflit vol retour : transfert aéroport JFK en fin d'après-midi (vol à 21h30).`;
+                timeMsg = `Conflit vol retour : transfert JFK en fin d'après-midi (vol 21h30).`;
                 level = 'conflict';
-            } else if (dayId === '2027-02-26' && slot === 'Soir' && state.optionalGames.rangers && spot.id !== 's21') {
-                timeMsg = `Attention match NHL : Rangers vs Capitals à 19h00 au MSG (portes à 18h).`;
+            } else if (dayId === '2027-02-26' && slot === 'Soir' && state.optionalGames.rangers && spot.id !== 's21' && spot.id !== 'f10') {
+                timeMsg = `Attention match NHL : Rangers vs Capitals à 19h00 au MSG.`;
                 level = 'conflict';
-            } else if (dayId === '2027-02-27' && slot === 'Soir' && spot.id !== 's21') {
-                timeMsg = `Attention match NBA : Knicks vs 76ers à 20h30 au MSG (arrivez dès 19h30).`;
-                level = 'conflict';
-            } else if (dayId === '2027-02-25' && slot === 'Soir' && state.optionalGames.nets) {
-                timeMsg = `Attention match NBA : Nets vs 76ers à 19h30 au Barclays Center.`;
+            } else if (dayId === '2027-02-27' && slot === 'Soir' && spot.id !== 's21' && spot.id !== 'f10') {
+                timeMsg = `Attention match NBA : Knicks vs 76ers à 20h30 au MSG.`;
                 level = 'conflict';
             } else if (spot.id === 's9' && (dayId !== '2027-02-28' || slot !== 'Matin')) {
-                timeMsg = `Horaire inadapté : les messes Gospel à Harlem ont lieu le dimanche matin (8h–11h).`;
+                timeMsg = `Les messes Gospel à Harlem ont lieu le dimanche matin (8h–11h).`;
                 level = 'conflict';
             } else if (spot.id === 's7' && dayId === '2027-02-24') {
                 timeMsg = `Fermé : The Met est fermé tous les mercredis !`;
                 level = 'conflict';
-            } else if (spot.id === 's7' && slot === 'Soir' && dayId !== '2027-02-26' && dayId !== '2027-02-27') {
-                timeMsg = `Horaire : The Met ferme à 17h00 ce jour-là (nocturne ven/sam jusqu'à 21h).`;
-                level = 'conflict';
-            } else if (spot.id === 's8' && slot === 'Soir') {
-                timeMsg = `Fermé le soir : le Musée d'Histoire Naturelle ferme à 17h30.`;
-                level = 'conflict';
-            } else if (spot.id === 's12' && dayId === '2027-03-02') {
-                timeMsg = `Attention : le Musée 9/11 est fermé le mardi (Mémorial extérieur ouvert).`;
-                if (level === 'optimal') level = 'warning';
-            } else if (spot.id === 's12' && slot === 'Soir') {
-                timeMsg = `Attention : le Musée 9/11 ferme à 19h00 (Mémorial jusqu'à 20h).`;
-                if (level === 'optimal') level = 'warning';
-            } else if (spot.id === 's4' && dayId === '2027-03-02') {
-                timeMsg = `Attention : SUMMIT One Vanderbilt est fermé certains mardis, vérifiez avant.`;
-                if (level === 'optimal') level = 'warning';
-            } else if (spot.id === 's15' && slot === 'Soir') {
-                timeMsg = `Attention hiver : la High Line ferme à 19h00 en février/mars.`;
-                if (level === 'optimal') level = 'warning';
-            } else if (spot.id === 's10' && slot === 'Soir') {
-                timeMsg = `Bateaux Statue fermés après 16h (mais le Ferry gratuit Staten Island tourne 24h/24).`;
-                if (level === 'optimal') level = 'warning';
-            } else if ((spot.id === 's19' || spot.id === 's20') && slot === 'Soir') {
-                timeMsg = `Fermeture autour de 20h–21h, privilégiez la journée pour le shopping.`;
-                if (level === 'optimal') level = 'warning';
             } else {
                 timeMsg = `Horaire compatible (${spot.hours}).`;
             }
@@ -1691,7 +2084,6 @@
             }
 
             customInput.classList.add('hidden');
-
             if (!val) {
                 feedbackBox.classList.add('hidden');
                 feedbackBox.innerHTML = '';
@@ -1719,9 +2111,21 @@
             feedbackBox.classList.remove('hidden');
         }
 
+        function moveDayNote(fromDayId, idx, toDayId) {
+            if (!toDayId || fromDayId === toDayId) return;
+            const list = state.dayNotes[fromDayId];
+            if (!list || !list[idx]) return;
+            const [item] = list.splice(idx, 1);
+            if (!state.dayNotes[toDayId]) state.dayNotes[toDayId] = [];
+            state.dayNotes[toDayId].push(item);
+            saveState();
+            renderPlanner();
+            const targetDay = TRIP_DAYS.find(d => d.id === toDayId);
+            showToast(`Activité déplacée vers ${targetDay ? targetDay.short : toDayId} !`);
+        }
+
         function renderPlanner() {
             const spotOptionsHtml = buildSpotOptionsHtml();
-            // Render quick jump pills
             const pillsContainer = document.getElementById('day-pills');
             pillsContainer.innerHTML = TRIP_DAYS.map(d => {
                 const isGameDay = (d.id === '2027-02-27') || (d.id === '2027-02-26' && state.optionalGames.rangers) || (d.id === '2027-02-25' && state.optionalGames.nets);
@@ -1759,25 +2163,31 @@
                 }
 
                 const notes = state.dayNotes[day.id] || [];
+                const doneNotesCount = notes.filter(n => n.done).length;
                 const isHighlightDay = day.id === '2027-02-27' || (day.id === '2027-02-26' && state.optionalGames.rangers);
 
                 const card = document.createElement('div');
                 card.id = `day-card-${day.id}`;
                 card.className = `rounded-2xl border p-4 sm:p-5 space-y-3 transition-all ${
                     isHighlightDay
-                        ? 'border-amber-400/50 dark:border-amber-500/40 bg-amber-50/30 dark:bg-amber-500/5'
-                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40'
+                        ? 'border-amber-400/50 dark:border-amber-500/40 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-500/10 dark:to-orange-500/5 shadow-sm'
+                        : 'border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/45'
                 }`;
 
                 card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-200/70 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-white/10">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-black text-xs flex items-center justify-center shrink-0">J${dayIndex + 1}</span>
+                            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 dark:from-amber-400 dark:to-orange-500 text-white dark:text-slate-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">J${dayIndex + 1}</span>
                             <div>
-                                <div class="font-extrabold text-sm sm:text-base leading-tight">${day.label}</div>
+                                <div class="font-display font-extrabold text-sm sm:text-base leading-tight">${day.label}</div>
                                 <div class="text-xs text-slate-500 dark:text-slate-400">${day.theme}</div>
                             </div>
                         </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                            notes.length && doneNotesCount === notes.length
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }">${doneNotesCount}/${notes.length} fait${doneNotesCount > 1 ? 's' : ''}</span>
                     </div>
 
                     <div class="space-y-2">
@@ -1789,12 +2199,12 @@
                         `).join('')}
 
                         ${notes.map((n, idx) => `
-                            <div onclick="toggleDayNote('${day.id}', ${idx})" class="flex items-start justify-between gap-2.5 text-xs sm:text-sm p-2.5 rounded-xl border cursor-pointer transition-all ${
+                            <div onclick="toggleDayNote('${day.id}', ${idx})" class="flex items-start justify-between gap-2 text-xs sm:text-sm p-2.5 rounded-xl border cursor-pointer transition-all ${
                                 n.done
                                     ? 'bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
-                                    : 'bg-white/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/60 hover:border-amber-400/50'
+                                    : 'bg-white/90 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/60 hover:border-amber-400/50'
                             }">
-                                <div class="flex items-start gap-2.5">
+                                <div class="flex items-start gap-2.5 flex-1">
                                     <div class="mt-0.5 w-4 h-4 rounded flex items-center justify-center shrink-0 border-2 ${
                                         n.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
                                     }">
@@ -1811,7 +2221,12 @@
                                         ${n.optHint ? `<div class="w-full text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(n.optHint)}</div>` : ''}
                                     </div>
                                 </div>
-                                <button onclick="event.stopPropagation(); removeDayNote('${day.id}', ${idx})" class="text-slate-400 hover:text-rose-500 font-bold px-1 shrink-0" title="Supprimer">✕</button>
+                                <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                                    <select onchange="moveDayNote('${day.id}', ${idx}, this.value)" title="Déplacer vers un autre jour" class="rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-1.5 py-1 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                                        ${TRIP_DAYS.map((td, ti) => `<option value="${td.id}" ${td.id === day.id ? 'selected' : ''}>J${ti + 1}</option>`).join('')}
+                                    </select>
+                                    <button onclick="removeDayNote('${day.id}', ${idx})" class="text-slate-400 hover:text-rose-500 font-bold px-1" title="Supprimer">✕</button>
+                                </div>
                             </div>
                         `).join('')}
                     </div>
@@ -1872,11 +2287,7 @@
                 });
                 saveState();
                 renderPlanner();
-                showToast(
-                    evalRes.level === 'optimal'
-                        ? `✅ Ajouté ! Trajet & horaire bien optimisés.`
-                        : `${evalRes.badge} — Ajouté avec un point d'attention.`
-                );
+                showToast(evalRes.level === 'optimal' ? '✅ Ajouté ! Trajet & horaire optimisés.' : `${evalRes.badge} — Ajouté au planning.`);
             } else {
                 const text = input.value.trim();
                 if (!text) {
@@ -1934,8 +2345,25 @@
         }
 
         /* =====================================================================
-           OMNY METRO TRACKER, TRANSIT HELPER & EXPLORE SPOTS
+           OMNY, MY MAPS, TRANSIT HELPER & EXPLORE SPOTS
            ===================================================================== */
+        function renderMyMapsUI() {
+            const input = document.getElementById('mymaps-url-input');
+            const btn = document.getElementById('mymaps-open-btn');
+            if (!input || !btn) return;
+            input.value = state.myMapsUrl || '';
+            btn.href = state.myMapsUrl || 'https://www.google.com/maps/d/';
+        }
+
+        function saveMyMapsUrl(e) {
+            e.preventDefault();
+            const val = document.getElementById('mymaps-url-input').value.trim();
+            state.myMapsUrl = val;
+            saveState();
+            renderMyMapsUI();
+            showToast(val ? 'Lien Google My Maps enregistré !' : 'Lien réinitialisé.');
+        }
+
         function initTransitHelper() {
             const select = document.getElementById('transit-select');
             if (!select) return;
@@ -1956,7 +2384,7 @@
             const route = TRANSIT_ROUTES.find(r => r.id === select.value) || TRANSIT_ROUTES[0];
 
             const badgesHtml = route.lines.map(l =>
-                `<span class="w-7 h-7 rounded-full ${l.color} text-white font-black text-xs inline-flex items-center justify-center shadow-sm">${l.code}</span>`
+                `<span class="min-w-[28px] h-7 px-1.5 rounded-full ${l.color} text-white font-black text-xs inline-flex items-center justify-center shadow-sm">${l.code}</span>`
             ).join('');
 
             box.innerHTML = `
@@ -2031,7 +2459,7 @@
         }
 
         function renderExplore() {
-            const districts = ['Tous', 'Midtown', 'Uptown & Harlem', 'Downtown', 'West Side', 'Brooklyn', 'Shopping'];
+            const districts = ['Tous', 'Midtown', 'Uptown & Harlem', 'Downtown', 'West Side', 'Brooklyn', 'Shopping', 'Bonnes Affaires', 'Food & Rooftops'];
             const filterEl = document.getElementById('district-filters');
             filterEl.innerHTML = '';
 
@@ -2044,7 +2472,7 @@
                     renderExplore();
                 };
                 btn.className = active
-                    ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 shrink-0 transition-all'
+                    ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 shrink-0 transition-all shadow-sm'
                     : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition-all';
                 filterEl.appendChild(btn);
             });
@@ -2133,7 +2561,7 @@
         }
 
         /* =====================================================================
-           CALCULATORS (TAX, TIPS, UNITS)
+           CALCULATORS, SIZE CONVERTER, BUDGET & BACKUP/SHARE
            ===================================================================== */
         function calculateTax() {
             const price = parseFloat(document.getElementById('tax-price').value) || 0;
@@ -2180,6 +2608,167 @@
             document.getElementById('tip-per-person').textContent = `${perPerson.toFixed(2)} $ (≈ ${perPersonEur.toFixed(2)} €)`;
         }
 
+        function populateSizeOptions() {
+            const cat = document.getElementById('size-category').value;
+            const select = document.getElementById('size-fr-select');
+            const rows = SIZE_TABLES[cat] || [];
+            select.innerHTML = rows.map((r, i) => `<option value="${i}">FR ${r.fr}</option>`).join('');
+            renderSizeResult();
+        }
+
+        function renderSizeResult() {
+            const cat = document.getElementById('size-category').value;
+            const idx = parseInt(document.getElementById('size-fr-select').value) || 0;
+            const row = (SIZE_TABLES[cat] || [])[idx];
+            if (!row) return;
+            document.getElementById('size-us-result').textContent = row.us;
+            document.getElementById('size-us-note').textContent = row.note;
+        }
+
+        function addExpense(e) {
+            e.preventDefault();
+            const labelEl = document.getElementById('exp-label');
+            const amountEl = document.getElementById('exp-amount');
+            const catEl = document.getElementById('exp-cat');
+            const label = labelEl.value.trim();
+            const amount = parseFloat(amountEl.value);
+            if (!label || isNaN(amount) || amount <= 0) {
+                showToast('Indiquez un libellé et un montant en $.', 'info');
+                return;
+            }
+            state.expenses.unshift({ id: 'e_' + Date.now(), label, amount, cat: catEl.value });
+            labelEl.value = '';
+            amountEl.value = '';
+            saveState();
+            renderBudget();
+            showToast('Dépense ajoutée !');
+        }
+
+        function removeExpense(id) {
+            state.expenses = state.expenses.filter(x => x.id !== id);
+            saveState();
+            renderBudget();
+        }
+
+        function renderBudget() {
+            const eurRate = parseFloat(document.getElementById('eur-rate')?.value) || 0.92;
+            const listEl = document.getElementById('expenses-list');
+            if (!listEl) return;
+
+            let totalEur = 0;
+            let shoppingEur = 0;
+            state.expenses.forEach(x => {
+                const e = x.amount * eurRate;
+                totalEur += e;
+                if (x.cat === 'shopping') shoppingEur += e;
+            });
+
+            document.getElementById('budget-total-eur').textContent = `Total : ${totalEur.toFixed(0)} €`;
+            document.getElementById('customs-text').textContent = `${shoppingEur.toFixed(0)} € / 430 €`;
+
+            const pct = Math.min(100, Math.round((shoppingEur / 430) * 100));
+            const bar = document.getElementById('customs-bar');
+            bar.style.width = `${pct}%`;
+            bar.className = shoppingEur > 430
+                ? 'h-full bg-rose-500 transition-all duration-300'
+                : 'h-full bg-gradient-to-r from-emerald-400 to-amber-500 transition-all duration-300';
+
+            const hint = document.getElementById('customs-hint');
+            if (shoppingEur > 430) {
+                hint.textContent = `⚠️ Plafond 430 € dépassé de ${(shoppingEur - 430).toFixed(0)} € (pensez à déclarer ou répartir par voyageur).`;
+                hint.className = 'text-[11px] font-bold text-rose-500';
+            } else {
+                hint.textContent = `Encore ${(430 - shoppingEur).toFixed(0)} € de marge douanière sans taxe.`;
+                hint.className = 'text-[11px] text-slate-500 dark:text-slate-400';
+            }
+
+            if (state.expenses.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-2">Aucune dépense enregistrée pour l'instant.</div>`;
+                return;
+            }
+
+            const catIcon = { shopping: '🛍️', food: '🍔', other: '🎟️' };
+            listEl.innerHTML = state.expenses.map(x => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-xs">
+                    <div class="truncate font-semibold">${catIcon[x.cat] || '💸'} ${escapeHtml(x.label)}</div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-bold text-amber-500">${x.amount.toFixed(0)} $ <span class="text-slate-400 font-normal">(${(x.amount * eurRate).toFixed(0)} €)</span></span>
+                        <button onclick="removeExpense('${x.id}')" class="text-slate-400 hover:text-rose-500 font-bold">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportDataFile() {
+            try {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'comon-nyc-2027-sauvegarde.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Sauvegarde téléchargée !');
+            } catch (e) {
+                showToast('Erreur lors de l\'export.', 'info');
+            }
+        }
+
+        function copyShareCode() {
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+                copyText(encoded, 'Code de partage copié ! Envoyez-le par WhatsApp/SMS.');
+            } catch (e) {
+                showToast('Impossible de générer le code.', 'info');
+            }
+        }
+
+        function applyImportedState(parsed) {
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            state = { ...state, ...parsed };
+            saveState();
+            applyTheme();
+            renderChecklist();
+            renderOriginUI();
+            renderOptionalGamesUI();
+            renderPlanner();
+            renderOmny();
+            renderMyMapsUI();
+            renderExplore();
+            renderBudget();
+            showToast('✅ Données importées avec succès !');
+        }
+
+        function importDataFile(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    applyImportedState(JSON.parse(reader.result));
+                } catch (err) {
+                    showToast('Fichier JSON invalide.', 'info');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function importShareCode(e) {
+            e.preventDefault();
+            const input = document.getElementById('share-code-input');
+            const code = input.value.trim();
+            if (!code) return;
+            try {
+                const decoded = decodeURIComponent(escape(atob(code)));
+                applyImportedState(JSON.parse(decoded));
+                input.value = '';
+            } catch (err) {
+                showToast('Code de partage invalide.', 'info');
+            }
+        }
+
         function convertTemp(from) {
             const fEl = document.getElementById('conv-f');
             const cEl = document.getElementById('conv-c');
@@ -2211,28 +2800,34 @@
         }
 
         /* =====================================================================
-           INITIALIZATION & SERVICE WORKER
+           INITIALIZATION & SAFE SERVICE WORKER REGISTRATION
            ===================================================================== */
         window.onload = function () {
             loadState();
             applyTheme();
-            switchTab(state.activeTab || 'travel');
+            switchTab(state.activeTab || 'home');
             renderChecklist();
             renderOriginUI();
             renderOptionalGamesUI();
             renderPlanner();
             renderOmny();
+            renderMyMapsUI();
             initTransitHelper();
             renderExplore();
             setTipPct(state.tipPct || 18);
             calculateTax();
+            populateSizeOptions();
+            renderBudget();
             updateClocksAndCountdown();
             setInterval(updateClocksAndCountdown, 1000);
-        };
+            fetchNYCWeather(false);
 
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js');
-        }
+            try {
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                }
+            } catch (e) {}
+        };
     </script>
 </body>
 </html>
