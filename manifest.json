@@ -1,19 +1,17 @@
 {
-"name": "COM'ON NYC 2027",
-"short_name": "NYC 2027",
-"description": "Guide interactif, planning, matchs MSG et assistant métro pour New York 2027.",
-"start_url": "./",
-"scope": "./",
-"display": "standalone",
-"orientation": "portrait",
-"background_color": "#0B1120",
-"theme_color": "#0B1120",
-"icons": [
-{
-"src": "./icon.png",
-"sizes": "512x512",
-"type": "image/png",
-"purpose": "any"
-}
-]
+  "name": "COM'ON NYC 2027",
+  "short_name": "NYC 2027",
+  "start_url": "/nyc-2027/",
+  "scope": "/nyc-2027/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/nyc-2027/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
