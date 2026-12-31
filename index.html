@@ -78,6 +78,10 @@
         .dark .nyc-card {
             box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
         }
+        .drag-over-row {
+            border-color: #F59E0B !important;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+        }
         button, a {
             transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
         }
@@ -276,7 +280,7 @@
                             <span>✅</span> Checklist Avant le Départ
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                            Cochez vos préparatifs (sauvegardé automatiquement)
+                            Cochez ou réorganisez vos préparatifs (flèches ↑↓ ou glisser-déposer, sauvegardé automatiquement)
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -618,7 +622,7 @@
                         </div>
                         <h2 class="text-xl font-black">Plafond 7 jours : 35 $ (12 trajets)</h2>
                         <p class="text-xs sm:text-sm text-slate-300">
-                            Payez directement au portique avec votre CB ou smartphone (<strong>3 $ / trajet</strong>). Au bout de 12 trajets sur 7 jours, <strong>les suivants sont gratuits</strong> ! Attention : 1 voyageur = 1 moyen de paiement dédié.
+                            Payez directement au portique avec votre CB ou smartphone (<strong>3 $ / trajet</strong>). Au bout de 12 trajets sur 7 jours, <strong>les suivants sont gratuits</strong> ! Valable aussi pour le <strong>Téléphérique de Roosevelt Island</strong>.
                         </p>
                         <div class="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold">
                             <span class="px-2.5 py-1 rounded-lg bg-white/10">⬆️ Uptown = Nord</span>
@@ -695,8 +699,8 @@
                         <p class="text-slate-600 dark:text-slate-400">Un <strong>point blanc</strong> = Express + Local. Un <strong>point noir</strong> = Local uniquement (s'arrête partout).</p>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70">
-                        <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">🚌 Prendre le Bus (MTA)</div>
-                        <p class="text-slate-600 dark:text-slate-400">Même tarif OMNY (3 $) avec <strong>1 correspondance gratuite</strong> métro ↔ bus sous 2h. Top pour Est-Ouest (Bus M42).</p>
+                        <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">🚌 Bus MTA & ⛴️ NYC Ferry</div>
+                        <p class="text-slate-600 dark:text-slate-400">Bus : <strong>1 correspondance gratuite</strong> métro ↔ bus sous 2h. NYC Ferry : vues superbes sur l'East River à petit prix (~4,50 $).</p>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70">
                         <div class="font-extrabold text-slate-900 dark:text-white mb-0.5">📍 Vos stations à l'hôtel</div>
@@ -710,10 +714,10 @@
                 <div class="text-2xl">⛴️</div>
                 <div>
                     <div class="font-extrabold text-emerald-900 dark:text-emerald-300 text-sm sm:text-base">
-                        Bon Plan : Ferry Gratuit de Staten Island + Empire Outlets
+                        Bons Plans sur l'eau & dans les airs : Ferry Gratuit + Téléphérique Roosevelt Island
                     </div>
                     <p class="text-xs sm:text-sm text-emerald-800 dark:text-slate-300 mt-0.5">
-                        Traversée de 25 min <strong>100% gratuite</strong> face à la Statue de la Liberté — et juste à la sortie du terminal se trouve <strong>Empire Outlets</strong> (Nike Factory, Levi's, Columbia) !
+                        <strong>Ferry de Staten Island :</strong> traversée 100% gratuite face à la Statue de la Liberté (avec <strong>Empire Outlets</strong> à la sortie). <strong>Roosevelt Island Tramway :</strong> téléphérique spectaculaire au-dessus de l'East River au prix d'un ticket de métro OMNY !
                     </p>
                 </div>
             </div>
@@ -723,7 +727,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-                            <span>🗺️</span> Monuments, Food, Rooftops & Bonnes Affaires
+                            <span>🗺️</span> Monuments, Musées, Food, Jazz & Bonnes Affaires
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                             Adresses exactes, horaires d'ouverture, métro depuis l'hôtel et itinéraire GPS direct.
@@ -734,7 +738,7 @@
 
                 <!-- Search bar -->
                 <div class="relative">
-                    <input id="spots-search" type="text" oninput="renderExplore()" placeholder="Rechercher un monument, un burger, un rooftop, un outlet..." class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input id="spots-search" type="text" oninput="renderExplore()" placeholder="Rechercher MoMA, Friends, jazz, bagel, cookie, outlet..." class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                     <span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
                 </div>
 
@@ -801,7 +805,7 @@
                             <span>🍽️</span> Calculateur de Pourboire (Tips)
                         </h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400">
-                            Restos & Taxis : 15 à 20% • Bars : 1 à 2 $ par boisson.
+                            Restos : 18 à 25% (non optionnel) • Bars : 1 à 2 $ par verre.
                         </p>
                     </div>
 
@@ -970,9 +974,9 @@
                 <!-- Practical Info -->
                 <div class="nyc-card bg-white/90 dark:bg-nyc-card/90 border border-slate-200/80 dark:border-white/10 rounded-3xl p-5 space-y-2 text-xs sm:text-sm">
                     <h3 class="font-extrabold text-base flex items-center gap-2"><span>🔌</span> Pratique sur place</h3>
-                    <p class="text-slate-600 dark:text-slate-300"><strong>Prises :</strong> Adaptateur Europe / USA indispensable.</p>
-                    <p class="text-slate-600 dark:text-slate-300"><strong>Paiement :</strong> Choisissez toujours de payer en <strong>USD</strong> sur le terminal CB.</p>
-                    <p class="text-slate-600 dark:text-slate-300"><strong>Apps utiles :</strong> Google Maps, Citymapper, Mobile Passport Control (MPC).</p>
+                    <p class="text-slate-600 dark:text-slate-300"><strong>Prises :</strong> Adaptateur type A/B (110 V) indispensable.</p>
+                    <p class="text-slate-600 dark:text-slate-300"><strong>Paiement :</strong> Carte sans frais (Revolut/Wise) et payez toujours en <strong>USD</strong>.</p>
+                    <p class="text-slate-600 dark:text-slate-300"><strong>Apps utiles :</strong> Google Maps, Citymapper, MPC, <strong>TodayTix</strong> (Broadway), <strong>Resy / OpenTable</strong> (restos).</p>
                 </div>
 
                 <!-- Emergency 911 -->
@@ -1014,12 +1018,12 @@
 
                     <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 space-y-1.5">
                         <div class="font-extrabold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
-                            <span>🚇</span> Pièges du Métro à éviter
+                            <span>🎟️</span> Pass Touristiques, Musées & Billets
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
-                            <li><strong>Direction :</strong> Vérifiez le panneau <em>Uptown</em> / <em>Downtown</em> <strong>avant</strong> de passer votre CB.</li>
-                            <li><strong>Wagon vide :</strong> Si un wagon est vide en heure de pointe, évitez-le.</li>
-                            <li><strong>OMNY :</strong> Utilisez toujours la <strong>même</strong> carte/téléphone pour atteindre le plafond gratuit de 35 $.</li>
+                            <li><strong>Pass (CityPASS / Explorer Pass) :</strong> Rentables dès 3–4 attractions payantes (observatoires, musées, croisière). Faites le calcul avant !</li>
+                            <li><strong>Réservations :</strong> Réservez à l'avance les observatoires au coucher du soleil et la Statue de la Liberté (couronne).</li>
+                            <li><strong>Marche :</strong> Prévoyez de très bonnes chaussures : on marche facilement 15 à 20 km/jour à NYC !</li>
                         </ul>
                     </div>
 
@@ -1040,7 +1044,7 @@
                         </div>
                         <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
                             <li><strong>Froid de février :</strong> Habillez-vous en couches (froid dehors, très chaud dedans).</li>
-                            <li><strong>Broadway -50% :</strong> Kiosque rouge <strong>TKTS</strong> à Times Square (à 4 min de l'hôtel).</li>
+                            <li><strong>Broadway -50% :</strong> Kiosque rouge <strong>TKTS</strong> (à 4 min de l'hôtel) ou loteries en ligne <strong>TodayTix</strong>.</li>
                             <li><strong>Times Square :</strong> Évitez les photos avec les personnages déguisés et refusez les CD gratuits.</li>
                         </ul>
                     </div>
@@ -1086,10 +1090,10 @@
             { id: 'c2', text: 'Autorisation ESTA (dès début janvier 2027)', detail: 'Uniquement sur esta.cbp.dhs.gov (réponse sous 72h)', done: false },
             { id: 'c3', text: 'Télécharger Mobile Passport Control (MPC)', detail: 'Gratuit pour gagner du temps à l\'immigration JFK', done: false },
             { id: 'c4', text: 'Carte bancaire sans frais / quelques dollars en espèces', detail: 'Utile pour les pourboires (tips)', done: false },
-            { id: 'c5', text: 'Adaptateur prise secteur Europe / USA', detail: 'Indispensable pour recharger vos appareils', done: false },
-            { id: 'c6', text: 'Vêtements chauds d\'hiver (0 à 10°C)', detail: 'Manteau, bonnet, gants et bonnes chaussures de marche', done: false },
+            { id: 'c5', text: 'Adaptateur prise secteur Europe / USA (Type A/B)', detail: 'Indispensable pour recharger vos appareils', done: false },
+            { id: 'c6', text: 'Vêtements chauds d\'hiver (0 à 10°C)', detail: 'Manteau, bonnet, gants et très bonnes chaussures de marche', done: false },
             { id: 'c7', text: 'Forfait international ou eSIM USA', detail: 'En complément du Wi-Fi de l\'hôtel et des cafés', done: false },
-            { id: 'c8', text: 'Installer Google Maps et Citymapper', detail: 'Pour calculer vos trajets en métro et à pied', done: false }
+            { id: 'c8', text: 'Installer Google Maps, Citymapper, TodayTix & Resy', detail: 'Pour métro, loteries Broadway et réservations restos', done: false }
         ];
 
         const NYC_SPOTS = [
@@ -1098,10 +1102,10 @@
                 id: 's1', district: 'Midtown', name: 'Times Square & Broadway',
                 address: 'Times Square, Manhattan, NY 10036',
                 hours: '24h/24 (spectacles Broadway vers 19h–20h)',
-                booking: 'Accès libre (TKTS pour Broadway)',
+                booking: 'Accès libre (TKTS / TodayTix)',
                 subway: 'À pied : 3 min depuis le Riu Plaza (W 46th St)',
                 desc: 'Néons géants, ambiance électrique et comédies musicales.',
-                tip: 'Montez sur les escaliers rouges (TKTS) pour la meilleure photo panoramique gratuite de nuit !'
+                tip: 'À voir de nuit sans s\'y attarder. Montez sur les escaliers rouges TKTS pour la meilleure photo panoramique !'
             },
             {
                 id: 's2', district: 'Midtown', name: 'Empire State Building',
@@ -1119,7 +1123,7 @@
                 booking: 'Réservation conseillée',
                 subway: 'À pied : 10 min depuis l\'hôtel (via W 48th St)',
                 desc: 'Top of the Rock, patinoire mythique et vue sur l\'Empire State.',
-                tip: 'Meilleure vue SUR l\'Empire State Building et Central Park à la fois.'
+                tip: 'Meilleure vue SUR l\'Empire State Building et Central Park à la fois (magnifique au coucher du soleil).'
             },
             {
                 id: 's4', district: 'Midtown', name: 'SUMMIT One Vanderbilt',
@@ -1139,6 +1143,33 @@
                 desc: 'Gare historique au plafond céleste et parc au cœur de Midtown.',
                 tip: 'Testez la Whispering Gallery (près de l\'Oyster Bar) et profitez des toilettes propres de Bryant Park.'
             },
+            {
+                id: 's22', district: 'Midtown', name: 'MoMA (Museum of Modern Art)',
+                address: '11 W 53rd St, New York, NY 10019',
+                hours: '10h30 – 17h30 (Sam jusqu\'à 19h00)',
+                booking: 'Réservation conseillée (~30 $)',
+                subway: 'À pied : 12 min depuis le Riu Plaza !',
+                desc: 'Chef-d\'œuvres d\'art moderne : Van Gogh (La Nuit étoilée), Warhol, Monet, Picasso.',
+                tip: 'Tout près du Rockefeller Center et de la 5e Avenue — parfait à coupler le matin.'
+            },
+            {
+                id: 's23', district: 'Midtown', name: 'New York Public Library & St. Patrick\'s Cathedral',
+                address: '476 5th Ave (NYPL) & 5th Ave / 50th St (St. Patrick)',
+                hours: 'NYPL : Lun–Sam 10h–18h • Cathédrale : 06h30–20h45',
+                booking: '100% Gratuit',
+                subway: 'À pied : 10–12 min depuis l\'hôtel',
+                desc: 'La somptueuse bibliothèque (Rose Main Reading Room) et la cathédrale néogothique sur la 5e Avenue.',
+                tip: 'La NYPL est juste collée à Bryant Park : passez voir la grande salle de lecture au 3e étage !'
+            },
+            {
+                id: 's24', district: 'Midtown', name: 'Roosevelt Island Tramway (Téléphérique)',
+                address: 'E 59th St & 2nd Ave, New York, NY 10022',
+                hours: '06h00 – 02h00 (toutes les 7–15 min)',
+                booking: 'Prix d\'un trajet OMNY (3 $)',
+                subway: 'Métro N/R/W depuis 49 St → Lexington Av/59 St (12 min)',
+                desc: 'Téléphérique mythique au-dessus de l\'East River longeant le Queensboro Bridge.',
+                tip: 'Mettez-vous côté Sud de la cabine pour une vue de film sur la skyline de Midtown !'
+            },
             // UPTOWN & HARLEM
             {
                 id: 's6', district: 'Uptown & Harlem', name: 'Central Park',
@@ -1146,8 +1177,8 @@
                 hours: '06h00 – 01h00 tous les jours',
                 booking: 'Gratuit',
                 subway: 'À pied 15 min ou Métro A/C (Uptown) → 59 St–Columbus Circle (7 min)',
-                desc: 'Le poumon vert de Manhattan au milieu des gratte-ciel.',
-                tip: 'Incontournables : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge et Strawberry Fields.'
+                desc: 'Le poumon vert de Manhattan au milieu des gratte-ciel (prévoir une demi-journée).',
+                tip: 'Incontournables : Gapstow Bridge, The Mall, Bethesda Terrace, Bow Bridge, Strawberry Fields et le Reservoir.'
             },
             {
                 id: 's7', district: 'Uptown & Harlem', name: 'The Met (Metropolitan Museum)',
@@ -1155,7 +1186,7 @@
                 hours: '10h00 – 17h00 (Ven-Sam 21h00 • Fermé mercredi)',
                 booking: 'Billet conseillé (~30 $)',
                 subway: 'Métro Q (Uptown) depuis Times Sq → 86 St (20 min)',
-                desc: 'L\'un des plus grands musées d\'art du monde.',
+                desc: 'L\'un des plus grands musées d\'art du monde (prévoir 3 à 4h minimum).',
                 tip: 'Ne manquez pas le Temple de Dendur (aile égyptienne) !'
             },
             {
@@ -1174,17 +1205,44 @@
                 booking: 'Gratuit (offrande 5–10 $ appréciée)',
                 subway: 'Métro A/C (Uptown) depuis 42 St → 125 St ou 135 St (22 min)',
                 desc: 'Expérience authentique et vibrante le dimanche matin.',
-                tip: 'Tenue correcte exigée et arrivez 30 min avant. Enchaînez avec un brunch chez Sylvia\'s !'
+                tip: 'Tenue correcte exigée et arrivez 30 min avant. Enchaînez avec un brunch chez Sylvia\'s ou Amy Ruth\'s !'
+            },
+            {
+                id: 's25', district: 'Uptown & Harlem', name: 'Guggenheim Museum',
+                address: '1071 5th Ave, New York, NY 10128',
+                hours: '10h30 – 17h30 tous les jours',
+                booking: 'Billet ~30 $ (Pay-what-you-wish certains créneaux)',
+                subway: 'Métro Q → 86 St puis 10 min à pied (juste au nord du Met)',
+                desc: 'Célèbre musée d\'art moderne à l\'architecture en spirale de Frank Lloyd Wright.',
+                tip: 'Montez en ascenseur tout en haut et redescendez tranquillement la rampe en spirale.'
+            },
+            {
+                id: 's26', district: 'Uptown & Harlem', name: 'The Met Cloisters (Art Médiéval)',
+                address: '99 Margaret Corbin Dr, Fort Tryon Park, NY 10040',
+                hours: '10h00 – 17h00 (Fermé mercredi)',
+                booking: 'Inclus le même jour avec le billet du Met !',
+                subway: 'Métro A (Uptown) depuis 42 St → 190 St (30 min)',
+                desc: 'Cloîtres européens reconstitués au sommet d\'un parc ultra-calme au nord de Manhattan.',
+                tip: 'Hors des sentiers battus, vue magnifique sur le fleuve Hudson et le George Washington Bridge.'
+            },
+            {
+                id: 's27', district: 'Uptown & Harlem', name: 'Apollo Theater (Harlem)',
+                address: '253 W 125th St, New York, NY 10027',
+                hours: 'Façade 24h/24 • Visites & spectacles selon calendrier',
+                booking: 'Photo extérieure gratuite / Shows sur billet',
+                subway: 'Métro A (Express Uptown) depuis 42 St → 125 St (18 min)',
+                desc: 'Salle légendaire de la musique afro-américaine (Ella Fitzgerald, James Brown, Michael Jackson).',
+                tip: 'Passez devant son enseigne mythique sur la 125th St lors de votre matinée à Harlem.'
             },
             // DOWNTOWN
             {
-                id: 's10', district: 'Downtown', name: 'Statue de la Liberté & Ferry Staten Island',
-                address: 'Whitehall Terminal, 4 South St, New York, NY 10004',
-                hours: 'Ferry : 24h/24 (toutes les 30 min) • Statue : 09h–16h',
+                id: 's10', district: 'Downtown', name: 'Statue de la Liberté, Ellis Island & Ferry',
+                address: 'Battery Park / Whitehall Terminal, 4 South St, NY 10004',
+                hours: 'Ferry Staten Island : 24h/24 • Statue : 09h–16h',
                 booking: 'Ferry gratuit / Statue sur statuecitycruises.com',
                 subway: 'Métro 1 (Downtown) depuis 50 St → South Ferry (24 min)',
-                desc: 'Symbole américain (ou vue gratuite via le Ferry de Staten Island).',
-                tip: 'Sur le ferry gratuit : pont extérieur DROIT à l\'aller (GAUCHE au retour) pour la photo !'
+                desc: 'Symbole américain + Musée de l\'Immigration d\'Ellis Island (ou vue gratuite via le Ferry Staten Island).',
+                tip: 'Pour la Statue, réservez le 1er créneau du matin sur le site officiel uniquement (évitez les revendeurs).'
             },
             {
                 id: 's11', district: 'Downtown', name: 'Wall Street & Financial District',
@@ -1196,13 +1254,31 @@
                 tip: 'Passez voir le taureau avant 9h30 pour éviter la file photo.'
             },
             {
-                id: 's12', district: 'Downtown', name: 'Ground Zero (9/11 Memorial & Museum)',
+                id: 's12', district: 'Downtown', name: 'Ground Zero (9/11 Memorial & Museum) & Oculus',
                 address: '180 Greenwich St, New York, NY 10007',
                 hours: 'Mémorial : 08h–20h • Musée : 09h–19h (fermé mardi)',
                 booking: 'Mémorial gratuit • Musée sur réservation',
                 subway: 'Métro E (Downtown) depuis 42 St → World Trade Center (16 min)',
-                desc: 'Lieu de mémoire poignant, bassins et Oculus.',
+                desc: 'Lieu de mémoire poignant, bassins et gare futuriste Oculus.',
                 tip: 'Entrez dans l\'Oculus juste à côté : architecture blanche spectaculaire.'
+            },
+            {
+                id: 's28', district: 'Downtown', name: 'One World Observatory (102e étage)',
+                address: '117 West St, New York, NY 10007',
+                hours: '09h00 – 21h00 tous les jours',
+                booking: 'Réservation conseillée (~44 $)',
+                subway: 'Métro E → World Trade Center (16 min)',
+                desc: 'Le plus haut observatoire de New York, 100% couvert et chauffé (top en février !).',
+                tip: 'L\'ascenseur SkyPod retrace 500 ans d\'histoire de NYC en 47 secondes chrono.'
+            },
+            {
+                id: 's29', district: 'Downtown', name: 'Croisière Bateau / NYC Ferry & Vol Hélicoptère',
+                address: 'Pier 6 (Hélico) / Wall St Pier 11 (NYC Ferry) / Pier 83 (Circle Line)',
+                hours: 'NYC Ferry : 06h30–22h • Croisières & Hélico selon créneau',
+                booking: 'NYC Ferry ~4,50 $ • Croisière/Hélico sur réservation',
+                subway: 'Métro 2/3 → Wall St (Pier 11 / Pier 6)',
+                desc: 'Admirez la skyline depuis l\'East River en NYC Ferry, en croisière coucher de soleil ou en hélicoptère.',
+                tip: 'Astuce budget : le NYC Ferry (ligne East River) offre une mini-croisière vers DUMBO et Williamsburg pour ~4,50 $ !'
             },
             {
                 id: 's13', district: 'Downtown', name: 'Chinatown, Little Italy & SoHo',
@@ -1229,7 +1305,7 @@
                 hours: '07h00 – 19h00 en hiver',
                 booking: 'Gratuit',
                 subway: 'Métro 7 → 34 St–Hudson Yards (marche vers le Sud)',
-                desc: 'Promenade urbaine suspendue sur une ancienne voie ferrée.',
+                desc: 'Promenade urbaine suspendue sur une ancienne voie ferrée jusqu\'au Meatpacking District.',
                 tip: 'Faites-la du Nord (Hudson Yards) vers le Sud (Chelsea Market).'
             },
             {
@@ -1241,6 +1317,24 @@
                 desc: 'Halle gastronomique branchée et parc flottant sur l\'Hudson.',
                 tip: 'Super spot déjeuner au chaud en hiver : Los Tacos No. 1 ou lobster roll !'
             },
+            {
+                id: 's30', district: 'West Side', name: 'Greenwich Village, West Village & Immeuble "Friends"',
+                address: '90 Bedford St (Friends) & Washington Square Park, NY 10014',
+                hours: '24h/24',
+                booking: 'Gratuit',
+                subway: 'Métro A/C/E depuis 42 St → W 4th St (10 min)',
+                desc: 'Rues arborées ultra-charmantes, maisons brownstones, Washington Square et façade de la série Friends.',
+                tip: 'Passez par Grove St, Bedford St (immeuble Friends au 90) puis Bleecker St pour les cafés et pâtisseries.'
+            },
+            {
+                id: 's31', district: 'West Side', name: 'Soirée Jazz : Blue Note, Village Vanguard & Smalls',
+                address: '131 W 3rd St (Blue Note) / 178 7th Ave S (Vanguard) / 183 W 10th St (Smalls)',
+                hours: 'Concerts tous les soirs (sets vers 19h30, 20h, 22h30)',
+                booking: 'Réservation conseillée (25–45 $)',
+                subway: 'Métro A/C/E → W 4th St (10 min de l\'hôtel)',
+                desc: 'Les trois clubs de jazz les plus légendaires de New York au cœur de Greenwich Village.',
+                tip: 'Smalls offre l\'ambiance la plus intimiste et authentique en sous-sol ; Blue Note accueille les plus grandes stars.'
+            },
             // BROOKLYN
             {
                 id: 's17', district: 'Brooklyn', name: 'Brooklyn Bridge (à pied)',
@@ -1248,7 +1342,7 @@
                 hours: '24h/24',
                 booking: 'Gratuit',
                 subway: 'Métro A/C (Brooklyn) depuis 42 St → High St (22 min)',
-                desc: 'Traversée mythique avec vue imprenable sur Manhattan.',
+                desc: 'Traversée mythique (30–45 min) avec vue imprenable sur Manhattan.',
                 tip: 'Traversez DE BROOKLYN VERS MANHATTAN en fin d\'après-midi pour la skyline illuminée face à vous !'
             },
             {
@@ -1259,6 +1353,24 @@
                 subway: 'Métro F → York St ou Métro A/C → High St (22 min)',
                 desc: 'Spot photo célèbre du Manhattan Bridge et panoramas skyline.',
                 tip: 'Photo culte à Washington St & Water St, puis rooftop gratuit au 5e étage du Time Out Market !'
+            },
+            {
+                id: 's32', district: 'Brooklyn', name: 'Brooklyn Heights Promenade',
+                address: 'Brooklyn Heights Promenade, Brooklyn, NY 11201',
+                hours: '06h00 – 01h00',
+                booking: 'Gratuit',
+                subway: 'À 8 min à pied de DUMBO ou Métro 2/3 → Clark St',
+                desc: 'Quartier résidentiel paisible aux maisons en brique rouge (brownstones) et promenade panoramique de 600 m.',
+                tip: 'Prolongez votre balade de DUMBO jusqu\'ici, et testez une glace maison à The Ice Cream Factory (14 Old Fulton St).'
+            },
+            {
+                id: 's33', district: 'Brooklyn', name: 'Williamsburg & Bushwick (Street Art)',
+                address: 'Bedford Ave (Williamsburg) / Troutman St (Bushwick Collective)',
+                hours: 'Boutiques & cafés : 10h–20h • Street art : 24h/24',
+                booking: 'Accès libre',
+                subway: 'Métro L depuis 14 St → Bedford Ave (Williamsburg) ou Jefferson St (Bushwick)',
+                desc: 'Le Brooklyn hipster : friperies, cafés branchés, vues sur Manhattan et fresques géantes de Bushwick.',
+                tip: 'Parfait pour découvrir un autre visage de New York (hors des gratte-ciel de Manhattan).'
             },
             // SHOPPING
             {
@@ -1381,6 +1493,24 @@
                 tip: 'Prenez une part Cheese ou Pepperoni et mangez-la pliée en deux comme un local.'
             },
             {
+                id: 'f12', district: 'Food & Rooftops', name: 'Prince Street Pizza & L\'Industrie Pizzeria',
+                address: '27 Prince St (Nolita) / 104 Christopher St (West Village)',
+                hours: '11h00 – 23h00 (plus tard le WE)',
+                booking: 'Sans réservation (~5–7 $ la part)',
+                subway: 'Métro R/W → Prince St ou 1 → Christopher St',
+                desc: 'Prince Street pour sa mythique part carrée pepperoni, L\'Industrie pour sa pizza burrata.',
+                tip: 'Deux des meilleures pizzerias actuelles de NYC : un peu de queue mais ça avance vite !'
+            },
+            {
+                id: 'f11', district: 'Food & Rooftops', name: 'Bagels Cultes : Russ & Daughters / Ess-a-Bagel',
+                address: '179 E Houston St (Russ) / 831 3rd Ave (Ess-a-Bagel)',
+                hours: '06h00 – 17h00 (Ess-a-Bagel) • 08h00 – 16h00 (Russ)',
+                booking: 'Sans réservation (~12–18 $)',
+                subway: 'Métro F → 2nd Ave (Russ) ou E/M → Lexington Av/53 St',
+                desc: 'Les institutions absolues du vrai bagel new-yorkais au saumon fumé & cream cheese.',
+                tip: 'Chez Ess-a-Bagel, prenez un « Everything Bagel » toasté avec cream cheese ciboulette ou saumon.'
+            },
+            {
                 id: 'f4', district: 'Food & Rooftops', name: 'Katz\'s Delicatessen',
                 address: '205 E Houston St, New York, NY 10002',
                 hours: '08h00 – 22h45 (24h/24 le week-end)',
@@ -1399,12 +1529,39 @@
                 tip: 'Prenez Adobada (porc mariné) ou Carne Asada « con todo ».'
             },
             {
+                id: 'f13', district: 'Food & Rooftops', name: 'The Halal Guys & Xi\'an Famous Foods',
+                address: 'W 53rd St & 6th Ave (Halal Guys) / 24 W 45th St (Xi\'an)',
+                hours: '10h00 – 04h00 (Halal Guys) • 11h30 – 21h00 (Xi\'an)',
+                booking: 'Street Food (~11–14 $)',
+                subway: 'À pied : 8–10 min depuis le Riu Plaza !',
+                desc: 'Le célèbre chariot poulet-riz sauce blanche/rouge de Midtown et les nouilles épicées faites main.',
+                tip: 'Attention à la sauce rouge chez Halal Guys : elle arrache vraiment, mettez-en très peu !'
+            },
+            {
+                id: 'f14', district: 'Food & Rooftops', name: 'Nom Wah Tea Parlor & Joe\'s Shanghai (Chinatown)',
+                address: '13 Doyers St (Nom Wah) / 46 Bowery (Joe\'s Shanghai)',
+                hours: '11h00 – 21h00',
+                booking: 'Petit budget (~15–20 $)',
+                subway: 'Métro N/R/W → Canal St (16 min)',
+                desc: 'Plus ancien salon de dim sum de NYC (depuis 1920) et célèbres raviolis à la soupe (soup dumplings).',
+                tip: 'Doyers Street (où se trouve Nom Wah) est l\'une des ruelles les plus photogéniques de Chinatown.'
+            },
+            {
+                id: 'f15', district: 'Food & Rooftops', name: 'Douceurs : Levain Bakery, Magnolia & Junior\'s',
+                address: '167 W 74th St (Levain) / 401 Bleecker St (Magnolia) / 1515 Broadway (Junior\'s)',
+                hours: '08h00 – 22h00 (Junior\'s jusqu\'à 00h)',
+                booking: 'À emporter (~6–10 $)',
+                subway: 'Junior\'s Cheesecake est à 3 min à pied de votre hôtel !',
+                desc: 'Cookies géants ultra-moelleux (Levain), Banana Pudding (Magnolia) et vrai Cheesecake NY (Junior\'s).',
+                tip: 'Testez aussi le célèbre Cronut chez Dominique Ansel Bakery à SoHo (189 Spring St) !'
+            },
+            {
                 id: 'f6', district: 'Food & Rooftops', name: 'Sylvia\'s Restaurant (Harlem Soul Food)',
                 address: '328 Malcolm X Blvd, New York, NY 10027',
                 hours: '11h00 – 21h00 (Dimanche brunch Gospel !)',
                 booking: 'Réservation conseillée le dimanche',
                 subway: 'Métro 2/3 → 125 St (20 min)',
-                desc: 'La reine de la Soul Food à Harlem (Chicken & Waffles, mac & cheese).',
+                desc: 'La reine de la Soul Food à Harlem (Chicken & Waffles, mac & cheese). Alternative : Amy Ruth\'s.',
                 tip: 'Parfait le dimanche 28 fév juste après votre messe Gospel !'
             },
             {
@@ -1458,6 +1615,39 @@
                 tip: 'Sortez directement dans Penn Station pour arriver au sec sous le MSG.'
             },
             {
+                id: 'tram', name: '🚡 Téléphérique Roosevelt Island Tramway',
+                address: 'E 59th St & 2nd Ave, New York, NY 10022',
+                duration: '14 min en métro direct',
+                startStation: '49 St (4 min de l\'hôtel)',
+                lines: [{ code: 'N', color: 'bg-amber-500 text-slate-950' }, { code: 'R', color: 'bg-amber-500 text-slate-950' }, { code: 'W', color: 'bg-amber-500 text-slate-950' }],
+                direction: 'Uptown / Queens',
+                endStation: 'Lexington Av/59 St (puis 4 min à pied vers 2nd Ave)',
+                busAlt: 'Payez le téléphérique directement avec votre CB / OMNY (3 $).',
+                tip: 'Faites l\'aller-retour en fin de journée pour voir Midtown s\'illuminer depuis les airs !'
+            },
+            {
+                id: 'village', name: '🎷 Greenwich Village (Immeuble Friends & Clubs Jazz)',
+                address: '90 Bedford St, New York, NY 10014',
+                duration: '10 min en métro direct',
+                startStation: '42 St–Port Authority (3 min de l\'hôtel)',
+                lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'C', color: 'bg-blue-600' }, { code: 'E', color: 'bg-blue-600' }],
+                direction: 'Downtown (Sud)',
+                endStation: 'W 4th St–Wash Sq',
+                busAlt: 'Ligne 1 depuis 50 St → Christopher St (au cœur du West Village).',
+                tip: 'Blue Note, Smalls et l\'immeuble de Friends sont tous à moins de 6 min à pied de W 4th St.'
+            },
+            {
+                id: 'williamsburg', name: '🎨 Williamsburg & Bushwick (Brooklyn Street Art)',
+                address: 'Bedford Ave & N 7th St, Brooklyn, NY 11211',
+                duration: '22 min (1 correspondance rapide)',
+                startStation: '42 St–Port Authority (3 min de l\'hôtel)',
+                lines: [{ code: 'A', color: 'bg-blue-600' }, { code: 'L', color: 'bg-slate-500' }],
+                direction: 'A/C/E Downtown → 14 St, puis L direction Brooklyn',
+                endStation: 'Bedford Ave (Williamsburg) ou Jefferson St (Bushwick)',
+                busAlt: 'Option sympa au retour : NYC Ferry depuis North Williamsburg vers Midtown 34th St !',
+                tip: 'Le changement entre A/C/E et la ligne L à 14th St se fait directement sous terre.'
+            },
+            {
                 id: 'ferry', name: '⛴️ Ferry Gratuit Staten Island & Empire Outlets',
                 address: '4 South St, New York, NY 10004',
                 duration: '24 min en métro direct',
@@ -1502,7 +1692,7 @@
                 tip: 'Vue incroyable sur l\'Empire State illuminé dès la tombée de la nuit.'
             },
             {
-                id: 'katz', name: '🥪 Katz\'s Delicatessen (Pastrami)',
+                id: 'katz', name: '🥪 Katz\'s Delicatessen & Russ & Daughters',
                 address: '205 E Houston St, New York, NY 10002',
                 duration: '22 min en métro direct',
                 startStation: '42 St–Bryant Park (8 min de l\'hôtel)',
@@ -1510,10 +1700,10 @@
                 direction: 'Downtown / Brooklyn',
                 endStation: '2nd Ave (sortie Houston St)',
                 busAlt: 'Ou Métro R/W → Prince St puis 12 min à pied via SoHo.',
-                tip: 'Un sandwich suffit souvent pour deux gros appétits !'
+                tip: 'Un sandwich pastrami suffit souvent pour deux gros appétits !'
             },
             {
-                id: 'dumbo', name: '🌉 Brooklyn Bridge & DUMBO',
+                id: 'dumbo', name: '🌉 Brooklyn Bridge, DUMBO & Brooklyn Heights',
                 address: 'Washington St & Water St, Brooklyn, NY 11201',
                 duration: '22 min en métro direct',
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
@@ -1521,10 +1711,10 @@
                 direction: 'Downtown / Brooklyn',
                 endStation: 'High St–Brooklyn Bridge',
                 busAlt: 'Descendez à High St pour traverser le pont vers Manhattan.',
-                tip: 'Idéal vers 16h30 : photos à DUMBO puis retour sur le pont au coucher du soleil.'
+                tip: 'Idéal vers 16h30 : photos à DUMBO + Brooklyn Heights puis retour sur le pont au coucher du soleil.'
             },
             {
-                id: 'wtc', name: '🕊️ Ground Zero (9/11), Oculus & Century 21',
+                id: 'wtc', name: '🕊️ Ground Zero, One World Observatory & Century 21',
                 address: '180 Greenwich St, New York, NY 10007',
                 duration: '16 min en métro direct',
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
@@ -1579,7 +1769,7 @@
                 tip: 'Prenez bien le C (Local) pour 81 St, car le A (Express) ne s\'y arrête pas !'
             },
             {
-                id: 'harlem', name: '🎶 Harlem (Messe Gospel & Sylvia\'s)',
+                id: 'harlem', name: '🎶 Harlem (Messe Gospel, Apollo & Sylvia\'s)',
                 address: '125th St & Frederick Douglass Blvd, NY 10027',
                 duration: '20 min en métro express direct',
                 startStation: '42 St–Port Authority (3 min de l\'hôtel)',
@@ -1646,14 +1836,14 @@
             return {
                 '2027-02-24': [
                     { id: 'd1_1', slot: 'Après-midi', text: 'Installation au Riu Plaza Times Square (check-in & repos)', done: false },
-                    { id: 'd1_2', slot: 'Fin d\'aprem', text: 'Balade à pied autour de l\'hôtel : Times Square, Bryant Park & Grand Central', done: false },
+                    { id: 'd1_2', slot: 'Fin d\'aprem', text: 'Balade à pied : Times Square, Bryant Park, NY Public Library & Grand Central', done: false },
                     { id: 'd1_3', slot: 'Soir', text: 'Dîner tranquille dans Hell\'s Kitchen ou Shake Shack (à 3 min de l\'hôtel)', done: false }
                 ],
                 '2027-02-25': [
                     { id: 'd2_1', slot: 'Matin', text: 'Ferry gratuit Staten Island + saut à Empire Outlets + Wall Street & Charging Bull', done: false },
-                    { id: 'd2_2', slot: 'Midi', text: 'Ground Zero (9/11 Memorial), Oculus & Century 21 juste en face', done: false },
-                    { id: 'd2_3', slot: 'Après-midi', text: 'Traversée du Brooklyn Bridge à pied vers DUMBO & Brooklyn Bridge Park', done: false },
-                    { id: 'd2_4', slot: 'Soir', text: 'Soirée libre : dîner dans Little Italy / Chinatown', done: false }
+                    { id: 'd2_2', slot: 'Midi', text: 'Ground Zero (9/11 Memorial), Oculus, One World Observatory & Century 21', done: false },
+                    { id: 'd2_3', slot: 'Après-midi', text: 'DUMBO, Brooklyn Heights Promenade & traversée du Brooklyn Bridge au coucher du soleil', done: false },
+                    { id: 'd2_4', slot: 'Soir', text: 'Soirée libre : dîner dans Little Italy / Chinatown (Nom Wah ou Joe\'s Shanghai)', done: false }
                 ],
                 '2027-02-26': [
                     { id: 'd3_1', slot: 'Matin', text: 'Hudson Yards, The Vessel & observatoire Edge', done: false },
@@ -1662,26 +1852,26 @@
                     { id: 'd3_4', slot: 'Soir', text: 'Avant-match chez Stout NYC puis arrivée 18h au MSG pour Rangers NHL', done: false }
                 ],
                 '2027-02-27': [
-                    { id: 'd4_1', slot: 'Matin', text: 'Rockefeller Center (Top of the Rock) ou SUMMIT One Vanderbilt', done: false },
+                    { id: 'd4_1', slot: 'Matin', text: 'Rockefeller Center (Top of the Rock), St. Patrick\'s Cathedral & MoMA (ou SUMMIT)', done: false },
                     { id: 'd4_2', slot: 'Midi', text: 'Balade sur la 5th Avenue + passage obligé au NBA Store', done: false },
                     { id: 'd4_3', slot: 'Après-midi', text: 'Empire State Building + repos à l\'hôtel avant le grand choc', done: false },
                     { id: 'd4_4', slot: 'Soir', text: 'Arrivée 19h30 au MSG pour NY Knicks vs Philadelphia 76ers (Section 200)', done: false }
                 ],
                 '2027-02-28': [
-                    { id: 'd5_1', slot: 'Matin', text: 'Messe Gospel à Harlem + brunch Soul Food chez Sylvia\'s', done: false },
+                    { id: 'd5_1', slot: 'Matin', text: 'Messe Gospel à Harlem, Apollo Theater + brunch Soul Food chez Sylvia\'s', done: false },
                     { id: 'd5_2', slot: 'Midi', text: 'Descente tranquille à travers Central Park (Bethesda Terrace, Bow Bridge)', done: false },
-                    { id: 'd5_3', slot: 'Après-midi', text: 'Visite au choix : The Met ou Musée d\'Histoire Naturelle', done: false },
+                    { id: 'd5_3', slot: 'Après-midi', text: 'Musée au choix (The Met, Guggenheim ou Histoire Naturelle) + Téléphérique Roosevelt Island', done: false },
                     { id: 'd5_4', slot: 'Soir', text: 'Comédie musicale Broadway (TKTS) ou verre au rooftop chauffé 230 Fifth', done: false }
                 ],
                 '2027-03-01': [
-                    { id: 'd6_1', slot: 'Matin', text: 'Balade matinale dans Greenwich Village & Washington Square Park', done: false },
-                    { id: 'd6_2', slot: 'Midi', text: 'Exploration de SoHo + pastrami chez Katz\'s ou Joe\'s Pizza', done: false },
-                    { id: 'd6_3', slot: 'Après-midi', text: 'Grande session Bonnes Affaires (vêtements/chaussures < 110 $ sans taxe !)', done: false },
-                    { id: 'd6_4', slot: 'Soir', text: 'Dernier grand dîner new-yorkais + rooftop The Press Lounge', done: false }
+                    { id: 'd6_1', slot: 'Matin', text: 'Greenwich Village, West Village (immeuble Friends au 90 Bedford St) & Washington Sq', done: false },
+                    { id: 'd6_2', slot: 'Midi', text: 'Exploration de SoHo + pastrami chez Katz\'s ou Prince Street Pizza', done: false },
+                    { id: 'd6_3', slot: 'Après-midi', text: 'Grande session Bonnes Affaires (ou balade Street Art à Williamsburg / Bushwick)', done: false },
+                    { id: 'd6_4', slot: 'Soir', text: 'Dernier grand dîner + soirée Jazz (Blue Note / Smalls) ou rooftop The Press Lounge', done: false }
                 ],
                 '2027-03-02': [
                     { id: 'd7_1', slot: 'Matin', text: 'Check-out et dépôt des valises à la bagagerie du Riu Plaza', done: false },
-                    { id: 'd7_2', slot: 'Midi', text: 'Derniers achats souvenirs autour de Times Square / Midtown', done: false },
+                    { id: 'd7_2', slot: 'Midi', text: 'Derniers achats souvenirs autour de Times Square / Midtown + Junior\'s Cheesecake', done: false },
                     { id: 'd7_3', slot: 'Après-midi', text: 'Transfert inclus vers JFK pour le vol retour AF007 (21h30)', done: false }
                 ]
             };
@@ -1701,6 +1891,8 @@
             expenses: [],
             myMapsUrl: ''
         };
+
+        let draggedChecklistIndex = null;
 
         function loadState() {
             try {
@@ -1887,44 +2079,92 @@
         }
 
         /* =====================================================================
-           CHECKLIST LOGIC
+           CHECKLIST LOGIC (WITH UP/DOWN REORDER & DRAG-AND-DROP)
            ===================================================================== */
         function renderChecklist() {
             const container = document.getElementById('checklist-container');
             container.innerHTML = '';
 
             let doneCount = 0;
-            state.checklist.forEach(item => {
+            const totalItems = state.checklist.length;
+
+            state.checklist.forEach((item, idx) => {
                 if (item.done) doneCount++;
                 const row = document.createElement('div');
-                row.className = `flex items-start justify-between gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                row.draggable = true;
+                row.dataset.index = idx;
+                row.className = `flex items-center justify-between gap-2 sm:gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
                     item.done
                         ? 'bg-emerald-50/70 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
                         : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-amber-400/50'
                 }`;
                 row.onclick = () => toggleChecklistItem(item.id);
 
+                row.ondragstart = (e) => {
+                    draggedChecklistIndex = idx;
+                    e.dataTransfer.effectAllowed = 'move';
+                    row.classList.add('opacity-50');
+                };
+                row.ondragover = (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    row.classList.add('drag-over-row');
+                };
+                row.ondragleave = () => {
+                    row.classList.remove('drag-over-row');
+                };
+                row.ondrop = (e) => {
+                    e.preventDefault();
+                    row.classList.remove('drag-over-row');
+                    if (draggedChecklistIndex !== null && draggedChecklistIndex !== idx) {
+                        const [moved] = state.checklist.splice(draggedChecklistIndex, 1);
+                        state.checklist.splice(idx, 0, moved);
+                        saveState();
+                        renderChecklist();
+                    }
+                };
+                row.ondragend = () => {
+                    draggedChecklistIndex = null;
+                    row.classList.remove('opacity-50', 'drag-over-row');
+                };
+
+                const isFirst = idx === 0;
+                const isLast = idx === totalItems - 1;
+
                 row.innerHTML = `
-                    <div class="flex items-start gap-3">
+                    <div class="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
+                        <span class="hidden sm:inline-flex mt-0.5 text-slate-400 dark:text-slate-500 cursor-grab active:cursor-grabbing text-sm leading-none shrink-0" title="Glisser pour déplacer">⋮⋮</span>
                         <div class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border-2 transition-colors ${
                             item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600'
                         }">
                             ${item.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                         </div>
-                        <div>
-                            <div class="text-sm font-bold ${item.done ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${escapeHtml(item.text)}</div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold leading-snug ${item.done ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${escapeHtml(item.text)}</div>
                             ${item.detail ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.detail)}</div>` : ''}
                         </div>
                     </div>
-                    ${item.custom ? `<button onclick="event.stopPropagation(); deleteChecklistItem('${item.id}')" class="text-slate-400 hover:text-rose-500 p-1 text-xs font-bold" title="Supprimer">✕</button>` : ''}
+                    <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                        <button onclick="moveChecklistItem(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="Monter" aria-label="Monter" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-amber-400 hover:text-amber-500 ${isFirst ? 'opacity-25 pointer-events-none' : ''}">↑</button>
+                        <button onclick="moveChecklistItem(${idx}, 1)" ${isLast ? 'disabled' : ''} title="Descendre" aria-label="Descendre" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/90 hover:border-amber-400 hover:text-amber-500 ${isLast ? 'opacity-25 pointer-events-none' : ''}">↓</button>
+                        ${item.custom ? `<button onclick="deleteChecklistItem('${item.id}')" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs font-bold" title="Supprimer">✕</button>` : ''}
+                    </div>
                 `;
                 container.appendChild(row);
             });
 
-            const total = state.checklist.length;
-            const pct = total ? Math.round((doneCount / total) * 100) : 0;
-            document.getElementById('checklist-progress-text').textContent = `${doneCount}/${total}`;
+            const pct = totalItems ? Math.round((doneCount / totalItems) * 100) : 0;
+            document.getElementById('checklist-progress-text').textContent = `${doneCount}/${totalItems}`;
             document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+        }
+
+        function moveChecklistItem(index, direction) {
+            const target = index + direction;
+            if (target < 0 || target >= state.checklist.length) return;
+            const [item] = state.checklist.splice(index, 1);
+            state.checklist.splice(target, 0, item);
+            saveState();
+            renderChecklist();
         }
 
         function toggleChecklistItem(id) {
@@ -2054,8 +2294,8 @@
             } else if (spot.id === 's9' && (dayId !== '2027-02-28' || slot !== 'Matin')) {
                 timeMsg = `Les messes Gospel à Harlem ont lieu le dimanche matin (8h–11h).`;
                 level = 'conflict';
-            } else if (spot.id === 's7' && dayId === '2027-02-24') {
-                timeMsg = `Fermé : The Met est fermé tous les mercredis !`;
+            } else if ((spot.id === 's7' || spot.id === 's26') && dayId === '2027-02-24') {
+                timeMsg = `Fermé : The Met et The Cloisters sont fermés tous les mercredis !`;
                 level = 'conflict';
             } else {
                 timeMsg = `Horaire compatible (${spot.hours}).`;
